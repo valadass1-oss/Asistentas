@@ -1,0 +1,17 @@
+/* Skaičiais tikrina plotus, praėjimus, elektrą ir tekstus */
+const test = require('node:test'), assert = require('node:assert'), path = require('path');
+const { B, G, cm, plotas, RINK, visuose } = require('./bendra.js');
+
+test('kambarių plotai sutampa su planu', () => { for (const [k, m] of [['virtuve', 5.72], ['uosviene', 10.74], ['koridorius', 5.86], ['vonia', 2.86]]) { const p = plotas(B.kambariai[k].grindys); assert.ok(Math.abs(p - m) < 0.05, `${k}: ${p.toFixed(2)} vietoj ${m}`); } });
+
+test('nupiešti praėjimai yra tikri: tarp galų laisva, o galai remiasi į kliūtis', () => visuose((r) => {
+  const T = G.turiai().filter((t) => t.h0 < 1.9 && t.h1 > 0.05 && !t.b.plokscias), S = G.sienuAtkarpos();
+  for (const p of B.praejimai) { const d = Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]), u = [(p.b[0] - p.a[0]) / d, (p.b[1] - p.a[1]) / d]; const iki = (q) => Math.min(...T.map((t) => G.ikiPoly(q, t.poly)), ...S.map((s) => G.ikiAtkarpos(q, s[0], s[1])), ...B.durys.filter((x) => x.pradinis).map((x) => G.ikiPoly(q, G.varcia(x.vyris, x.sk, x.iki, 0.04))), ...B.angos.filter((a) => a.tipas === 'durys').flatMap((a) => [a.s0, a.s1].map((s) => { const m = B.planTaskas(a.siena, s, 0), n = B.planTaskas(a.siena, s, -(a.storis || 0.1)); return G.ikiAtkarpos(q, m, n); })), ...(p.pav.includes('– durys') ? B.angos.filter((a) => a.pora).flatMap((a) => [0, -a.storis].map((d) => G.ikiAtkarpos(q, B.planTaskas(a.siena, a.s0, d), B.planTaskas(a.siena, a.s1, d)))) : []));
+    for (let t = 0.04; t < d - 0.04; t += 0.02) assert.ok(iki([p.a[0] + u[0] * t, p.a[1] + u[1] * t]) > 0.004, `${p.pav}: kliūtis ties ${cm(t)} cm`);
+    const pl = G.turiai().filter((t) => t.b.plokscias && t.h0 < 1.9), iki0 = iki, ikiV = (q) => Math.min(iki0(q), ...pl.map((t) => G.ikiPoly(q, t.poly))); for (const [q, v] of [[p.a, 'pradžia'], [p.b, 'pabaiga']]) assert.ok(ikiV(q) < 0.03, `${p.pav}: ${v} kabo ore, iki kliūties ${cm(iki(q))} cm`); } }));
+
+test('elektros taškai ant sienų, ne angose, grupės žinomos, numeriai unikalūs', () => visuose((r) => { const ids = new Set(); for (const e of B.elektra) { assert.ok(!ids.has(e.id), e.id); ids.add(e.id); assert.ok(B.grupes[e.gr], e.id); if (!e.siena) continue; const L = B.sienosRemas(e.siena).L; assert.ok(e.s > 0.03 && e.s < L - 0.03, `${e.id} ${e.s}/${L}`); for (const a of B.angos) if (a.siena === e.siena && e.tipas !== 'led') assert.ok(!(e.s > a.s0 && e.s < a.s1 && e.h > a.h0 && e.h < B.auk(a.h1)), `${e.id} angoje ${a.id}`); } }));
+
+test('lizdai bent 50 cm nuo dujų vamzdžio', () => { const d = B.inzinerija.filter((x) => /duj/i.test(x.pav || '') && x.siena); assert.ok(d.length); visuose(() => { for (const q of d) for (const e of B.elektra) if (e.siena === q.siena && e.tipas === 'lizdas') assert.ok(Math.hypot(e.s - q.s, e.h - q.h) >= 0.5, `${e.id}: ${cm(Math.hypot(e.s - q.s, e.h - q.h))} cm`); }); });
+
+test('kiekvienas variantas turi pavadinimą, tekstą, rekomendaciją ir viengulę lovą', () => { for (const k in B.variantai) { assert.ok(B.variantai[k][B.rekomenduoju[k][0]]); assert.deepEqual(Object.keys(B.sprendimaiV[k]), Object.keys(B.variantai[k])); for (const v in B.variantai[k]) { B.parinkti({ [k]: v }); const s = B.sprendimai(k); assert.ok(s.p.length >= 4 && s.ne.length); assert.ok(B.baldai.filter((b) => b.k === k).every((b) => b.pav && b.info)); if (k === 'uosviene') { const t = B.baldai.filter((b) => b.id === 'u-lova'); assert.equal(t.length, 1); assert.ok(Math.abs(t[0].t[0].plan[2] - t[0].t[0].plan[0] - 0.95) < 1e-6); } } } B.parinkti(B.rinkinys('A')); });

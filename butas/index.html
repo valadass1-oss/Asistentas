@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Buto 3D maketas</title>
-<meta name="claude:search" content="Interaktyvus 3D buto maketas: virtuvė, koridorius, uošvienės kambarys, vonia, baldų matmenys, praėjimai, elektros taškai">
+<meta name="claude:search" content="Interaktyvus 3D buto maketas: virtuvė, koridorius, miegamasis 1, vonia, baldų matmenys, praėjimai, elektros taškai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
@@ -14,9 +14,10 @@
   <main id="scena">
     <canvas id="drobe" tabindex="0" aria-label="3D buto vaizdas. Tempk, kad apsidairytum, bakstelėk baldą, kad pamatytum matmenis."></canvas>
     <div id="zymos" aria-live="off"></div>
-    <div id="pradzia"><div><h1>Buto maketas</h1><p>Virtuvė, koridorius, uošvienės kambarys ir vonia tikrais matmenimis.</p><div class="eiga" role="progressbar" aria-label="Kraunama" aria-valuemin="0" aria-valuemax="100"><i id="eiga"></i></div><p id="eigaT">Kraunami baldai</p></div></div>
+    <div id="pradzia"><div><h1>Buto maketas</h1><p>Virtuvė, koridorius, miegamasis 1 ir vonia tikrais matmenimis.</p><div class="eiga" role="progressbar" aria-label="Kraunama" aria-valuemin="0" aria-valuemax="100"><i id="eiga"></i></div><p id="eigaT">Kraunami baldai</p></div></div>
     <nav id="kambariai" aria-label="Kambariai"></nav>
     <div id="vaizdai" role="group" aria-label="Žiūrėjimo vieta"></div>
+    <div id="variantai" hidden></div>
     <div id="lazda" aria-hidden="true"><i></i></div>
     <section id="kortele" hidden aria-live="polite"></section>
     <section id="sviesos" hidden aria-label="Šviesa ir lubos"></section>
@@ -41,12 +42,10 @@
 <script src="js/vaizdas.js"></script>
 <script src="js/sasaja.js"></script>
 <script>BUTAS.eiga(8, 'Kraunamos medžiagos')</script>
-<script src="js/lapai.js"></script>
 <script src="js/modeliai.js"></script>
 <script>BUTAS.eiga(18)</script>
 <script src="js/tekst.js"></script>
 <script>BUTAS.eiga(36, 'Kraunama šviesa')</script>
-<script src="js/sviesa.js"></script>
 <script>BUTAS.eiga(60, 'Statomas butas')</script>
 <script type="module">
 import('https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js').then((T) => BUTAS.paleisti(T)).catch((e) => BUTAS.klaida(e));

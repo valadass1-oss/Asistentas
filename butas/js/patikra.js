@@ -62,15 +62,16 @@
     return { plotis: 2 * lo, vieta: xy(siaur), kelias: kel.filter((_, i) => i % 10 === 0).map(xy) };
   }
 
-  B.takai = [
+  B.visi.takai = [
     { id: 't1', pav: 'Lauko durys → svetainė', nuo: [2.05, 5.05], iki: [4.7, 5.2], min: 0.75 },
     { id: 't2', pav: 'Lauko durys → virtuvė', nuo: [2.05, 5.05], iki: [2.0, 2.2], min: 0.68 },
-    { id: 't3', pav: 'Lauko durys → uošvienės kambarys', nuo: [2.05, 5.05], iki: [3.2, 3.9], min: 0.7 },
-    { id: 't4', pav: 'Virtuvės durys → darbo zona', nuo: [2.0, 2.2], iki: [1.0, 1.05], min: 0.7 },
-    { id: 't5', pav: 'Kambario durys → spinta', nuo: [3.2, 3.9], iki: [4.35, 3.3], min: 0.65 },
-    { id: 't7', pav: 'Koridorius → unitazas ir praustuvas', nuo: [2.0, 4.0], iki: [1.15, 3.45], min: 0.6, atidaryti: 'd-vonia' },
-    { id: 't6', pav: 'Palei lovą iki lango', nuo: [4.33, 3.3], iki: [4.35, 0.8], min: 0.75 }
+    { id: 't3', pav: 'Lauko durys → miegamasis 1', nuo: [2.05, 5.05], iki: [3.2, 3.9], min: 0.7 },
+    { id: 't4', pav: 'Virtuvės durys → darbo zona', nuo: [2.0, 2.2], iki: [1.0, 1.05], min: 0.7, k: 'virtuve' },
+    { id: 't5', k: 'uosviene', v: 'BC', pav: 'Miegamojo durys → spinta', nuo: [3.2, 3.9], iki: [4.0, 3.36], min: 0.65 }, { id: 't5', k: 'uosviene', v: 'A', pav: 'Miegamojo durys → spinta', nuo: [3.2, 3.9], iki: [3.7, 2.8], min: 0.74 },
+    { id: 't7', k: 'vonia', v: 'A', pav: 'Koridorius → unitazas ir praustuvas', nuo: [2.0, 4.0], iki: [1.15, 3.45], min: 0.6, atidaryti: 'd-vonia' }, { id: 't7', k: 'vonia', v: 'B', pav: 'Koridorius → unitazas', nuo: [2.0, 4.0], iki: [1.05, 4.0], min: 0.6, atidaryti: 'd-vonia' },
+    { id: 't6', k: 'uosviene', v: 'C', pav: 'Palei lovą iki lango', nuo: [4.2, 3.25], iki: [4.2, 1.2], min: 0.8 }, { id: 't6', k: 'uosviene', v: 'A', pav: 'Palei lovą iki lango', nuo: [3.7, 3.3], iki: [3.7, 0.7], min: 0.8 }, { id: 't6', k: 'uosviene', v: 'B', pav: 'Palei lovą iki lango', nuo: [3.6, 3.3], iki: [3.6, 1.3], min: 0.8 }
   ];
+  B.parinkti({});
 
   B.patikra = function (judantys) {
     const R = { klaidos: [], pastabos: [], takai: [], poros: 0, varciu: 0, taskai: 0 };
@@ -101,6 +102,9 @@
       for (let i = 0; i <= 18; i++) { const k = d.nuo + ((d.iki - d.nuo) * i) / 18, P = varcia(d.vyris, d.sk, k, d.id === 'd-virtuve' || d.id === 'd-svetaine' ? 0.001 : 0.001);
         for (const v of T) { if (v.h0 > 2.03) continue; const o = persidengimas(P, v.poly); if (o > 0.0009 && (v.b.id !== 'k-antresole')) { R.klaidos.push(`${B.angos.find((a) => a.id === d.id).pav} kliudo: ${v.b.pav} (${Math.round(k)}°)`); break; } } }
     }
+    /* 4b. Langų varčios atsidaro į vidų 90° ir nekliudo nei baldų, nei pakabinamų šviestuvų */
+    for (const a of B.angos.filter((x) => x.tipas === 'langas')) for (const q of [0, 1]) { R.varciu++; const v = B.planTaskas(a.siena, q ? a.s1 - 0.06 : a.s0 + 0.06, -0.18), sk = (a.s1 - a.s0) / 2 - 0.06, kr = Math.atan2(B.sienosRemas(a.siena).u[1], B.sienosRemas(a.siena).u[0]) * 180 / Math.PI;
+      for (let i = 0; i <= 15; i++) { const P = varcia(v, sk, kr + (q ? 180 - i * 6 : i * 6), 0.001); for (const t of T) if (t.b.k === B.sienos[a.siena].k && t.h1 > a.h0 + 0.05 && t.h0 < a.h1 && persidengimas(P, t.poly) > 0.0009) R.klaidos.push(`Langas kliudo: ${t.b.pav}`); for (const e of B.elektra) if (e.id === 'V-L4' && e.k === B.sienos[a.siena].k && ikiPoly([e.x, e.y], P) < 0.17) R.klaidos.push(`Langas kliudo šviestuvą ${e.id}`); } }
     /* 5. Baldų durelės ir stalčiai */
     for (const m of judantys || []) {
       if (!m.patikrai) continue; R.varciu++;
@@ -110,7 +114,7 @@
         else nariai.push(varcia(m.vyris, m.sk - 0.004, m.nuo + ((m.iki - m.nuo) * i) / n, 0.001));
       }
       let bl = null;
-      for (const P of nariai) for (const v of T) { if (v.b.id === m.baldas || v.b.plokscias && v.t.d1 <= 0.03) continue; if (Math.min(v.h1, m.h1) - Math.max(v.h0, m.h0) <= EPS) continue; const o = persidengimas(P, v.poly); if (o > 0.006 && !bl) bl = v.b.pav; }
+      for (const P of nariai) for (const v of T) { if (v.b.id === m.baldas || v.b.lengvas || v.b.plokscias && v.t.d1 <= 0.03) continue; if (Math.min(v.h1, m.h1) - Math.max(v.h0, m.h0) <= EPS) continue; const o = persidengimas(P, v.poly); if (o > 0.006 && !bl) bl = v.b.pav; }
       const sienos = sienuAtkarpos(); for (const P of nariai) for (const c of [P[1], P[2]]) { for (const s of sienos) if (!bl && ikiAtkarpos(c, s[0], s[1]) < 0.003) bl = 'siena'; }
       if (bl) R.klaidos.push(`${m.pav || m.id} (${(B.baldai.find((b) => b.id === m.baldas) || {}).pav}) atsitrenkia: ${bl}`);
     }
@@ -131,19 +135,12 @@
       }
     }
     /* Vonios zonos: 230 V lizdai bent 0,6 m nuo dušo krašto */
-    const dus = B.baldai.find((b) => b.id === 'n-dusas').t[0].poly;
-    for (const e of B.elektra) if (e.k === 'vonia' && e.tipas === 'lizdas') { const v = B.elVieta(e), at = ikiPoly([v.x, v.y], dus); e.ikiDuso = at; if (at < 0.6) R.klaidos.push(`${e.id}: iki dušo tik ${(at * 100).toFixed(0)} cm`); }
+    const dus = B.turis(B.baldai.find((b) => b.id === 'n-dusas' || b.id === 'n-vonia').t[0]).poly;
+    for (const e of B.elektra) if (e.k === 'vonia' && e.tipas === 'lizdas') { const v = B.elVieta(e), at = ikiPoly([v.x, v.y], dus); e.ikiDuso = at; if (at < 0.6) R.klaidos.push(`${e.id}: iki dušo ar vonios tik ${(at * 100).toFixed(0)} cm`); }
     const el = B.elektra.filter((e) => e.siena && (e.tipas === 'lizdas' || e.tipas === 'jungiklis' || e.tipas === 'rysys'));
     for (let i = 0; i < el.length; i++) for (let j = i + 1; j < el.length; j++) { const a = el[i], b = el[j]; if (a.siena === b.siena && Math.abs(a.h - b.h) < 0.08 && Math.abs(a.s - b.s) < (((a.sk || 1) + (b.sk || 1)) * 0.071) / 2) R.klaidos.push(`${a.id} ir ${b.id} persidengia`); }
     /* Darbo atstumai */
-    const uz = Object.fromEntries(T.map((v) => [v.b.id, v]));
-    R.atstumai = [
-      ['Virtuvės takas: stalviršis – stalas', 1.42 - 0.6, 0.8], ['Stalas – šaldytuvo kolona', 1.65 - 0.92, 0.7],
-      ['Koridorius prie siauros spintos', 1.2 - 0.4, 0.8], ['Koridorius prie batų spintos', 1.2 - 0.2, 0.9],
-      ['Praėjimas tarp lovos ir TV sekcijos', 5.12 - 0.38 - 3.92, 0.8], ['Lova – slankiojanti spinta', 4.33 - 0.62 - 3.01, 0.7],
-      ['Vonia: takas prie unitazo', 1.52 - 0.68, 0.7], ['Vonia: vieta priešais praustuvą (gylis)', 4.38 - 3.0, 0.7],
-      ['Degikliai – gartraukis (aukštis)', 1.62 - 0.9, 0.65], ['Kriauklės kraštas – viryklė', 1.8 - 0.22 - 1.35, 0.2]
-    ].map(([pav, v, min]) => ({ pav, v, min, ok: v >= min - 1e-6 }));
+    R.atstumai = B.praejimai.filter((p) => p.min).map((p) => [`${B.kambariai[p.k].pav}: ${/^TV/.test(p.pav) ? p.pav : p.pav[0].toLowerCase() + p.pav.slice(1)}`, Math.hypot(p.a[0] - p.b[0], p.a[1] - p.b[1]), p.min]).concat([['Degikliai – gartraukis (aukštis)', 1.62 - 0.9, 0.65], ['Kriauklės kraštas – viryklė', 1.8 - 0.22 - 1.35, 0.2]]).map(([pav, v, min]) => ({ pav, v, min, ok: v >= min - 1e-6 }));
     for (const a of R.atstumai) if (!a.ok) R.klaidos.push(`${a.pav}: ${(a.v * 100).toFixed(0)} cm < ${(a.min * 100).toFixed(0)} cm`);
     return R;
   };

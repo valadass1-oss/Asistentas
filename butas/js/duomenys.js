@@ -17,14 +17,14 @@
     virtuve: { pav: 'Virtuvė', nr: '59-3', plotas: 5.72, paruosta: true,
       grindys: [[0, 0], [2.47, 0], [2.47, 2.43], [1.59, 2.43], [1.59, 2.25], [0, 2.25]],
       centras: [1.24, 1.2], matai: '2,47 × 2,25' },
-    uosviene: { pav: 'Uošvienės kambarys', nr: '59-4', plotas: 10.74, paruosta: true,
+    uosviene: { pav: 'Miegamasis 1', nr: '59-4', plotas: 10.74, paruosta: true,
       grindys: [[2.64, 0], [5.12, 0], [5.12, 4.33], [2.64, 4.33]],
       centras: [3.88, 2.16], matai: '2,48 × 4,33' },
     vonia: { pav: 'Vonios kambarys', nr: '59-2', plotas: 2.86, paruosta: true,
       grindys: [[0, 2.5], [1.52, 2.5], [1.52, 4.38], [0, 4.38]], centras: [0.95, 3.5], matai: '1,52 × 1,88' },
     svetaine: { pav: 'Svetainė', nr: '59-5', plotas: 17.31, paruosta: false,
       grindys: [[5.26, 0], [8.34, 0], [8.34, 5.62], [5.26, 5.62]], centras: [6.8, 2.81], matai: '3,08 × 5,62' },
-    miegamasis: { pav: 'Miegamasis', nr: '59-6', plotas: 13.83, paruosta: false,
+    miegamasis: { pav: 'Miegamasis 2', nr: '59-6', plotas: 13.83, paruosta: false,
       grindys: [[8.49, 0], [10.95, 0], [10.95, 5.62], [8.49, 5.62]], centras: [9.72, 2.81], matai: '2,46 × 5,62' }
   };
 
@@ -32,16 +32,16 @@
   B.sienos = {
     V1: { k: 'virtuve', pav: 'Viryklės siena', p: [0, 2.25], q: [0, 0] },
     V2: { k: 'virtuve', pav: 'Lango siena', p: [0, 0], q: [2.47, 0] },
-    V3: { k: 'virtuve', pav: 'Suolo siena', p: [2.47, 0], q: [2.47, 2.43] },
+    V3: { k: 'virtuve', pav: 'Dešinė siena', p: [2.47, 0], q: [2.47, 2.43] },
     V4: { k: 'virtuve', pav: 'Durų siena', p: [2.47, 2.43], q: [1.59, 2.43] },
     V6: { k: 'virtuve', pav: 'Sienos briauna', p: [1.59, 2.43], q: [1.59, 2.25], slepti: true },
     V5: { k: 'virtuve', pav: 'Šaldytuvo siena', p: [1.59, 2.25], q: [0, 2.25] },
-    U1: { k: 'uosviene', pav: 'Lovos siena', p: [2.64, 4.33], q: [2.64, 0] },
+    U1: { k: 'uosviene', pav: 'Kairė siena', p: [2.64, 4.33], q: [2.64, 0] },
     U2: { k: 'uosviene', pav: 'Lango siena', p: [2.64, 0], q: [5.12, 0] },
-    U3: { k: 'uosviene', pav: 'Televizoriaus siena', p: [5.12, 0], q: [5.12, 4.33] },
+    U3: { k: 'uosviene', pav: 'Dešinė siena', p: [5.12, 0], q: [5.12, 4.33] },
     U4: { k: 'uosviene', pav: 'Spintos ir durų siena', p: [5.12, 4.33], q: [2.64, 4.33] },
     N1: { k: 'vonia', pav: 'Unitazo siena', p: [0, 4.38], q: [0, 2.5] },
-    N2: { k: 'vonia', pav: 'Dušo ir praustuvo siena', p: [0, 2.5], q: [1.52, 2.5] },
+    N2: { k: 'vonia', pav: 'Vonios galo siena', p: [0, 2.5], q: [1.52, 2.5] },
     N3: { k: 'vonia', pav: 'Durų siena', p: [1.52, 2.5], q: [1.52, 4.38] },
     N4: { k: 'vonia', pav: 'Gyvatuko siena', p: [1.52, 4.38], q: [0, 4.38] },
     K1: { k: 'koridorius', pav: 'Veidrodžio ir lauko durų siena', p: [5.12, 5.62], q: [1.59, 5.62] },
@@ -94,7 +94,7 @@
      {siena,s0,s1,h0,h1,d0,d1} arba {plan:[x0,y0,x1,y1],h0,h1} arba {poly:[[x,y]..],h0,h1}. h1:'H' = iki lubų. */
   B.baldai = [
     /* ——— VIRTUVĖ ——— */
-    { id: 'v-stalciai', k: 'virtuve', pav: 'Stalčių blokas su stalviršiu', pirkti: 'Korpusas 60 × 56 × 76 cm, 3 pilno ištraukimo stalčiai, šalia 10 cm niša skardoms', matmuo: '70 × 60 × 90 cm (60 stalčiai + 10 niša)',
+    { id: 'v-stalciai', v: 'BC', k: 'virtuve', pav: 'Stalčių blokas su stalviršiu', pirkti: 'Korpusas 60 × 56 × 76 cm, 3 pilno ištraukimo stalčiai, šalia 10 cm niša skardoms', matmuo: '70 × 60 × 90 cm (60 stalčiai + 10 niša)',
       t: [{ siena: 'V1', s0: 1.5, s1: 2.2, h0: 0, h1: 0.9, d0: 0, d1: 0.6 }],
       info: 'Pagrindinis darbo paviršius prie lango. Trys gilūs stalčiai: įrankiai, puodai, sandėliukas. Stalčiai baigiasi 15 cm iki lango sienos, kad išsitrauktų pro radiatorių. Ten lieka atvira niša skardoms ir šildymo stovas.' },
     { id: 'v-virykle', k: 'virtuve', pav: 'Dujinė viryklė', pirkti: 'Laisvai pastatoma 60 × 60 × 85–90 cm (tinka ir dabartinė)',
@@ -115,13 +115,13 @@
     { id: 'v-virs2', k: 'virtuve', pav: 'Kampinės viršutinės spintelės', pirkti: 'L formos 90 × 90 cm, gylis 37 cm, indų džiovykla', virs: true,
       t: [{ siena: 'V1', s0: 0, s1: 0.9, h0: 1.45, h1: 'H', d0: 0, d1: 0.37 }, { siena: 'V5', s0: 0.69, s1: 1.22, h0: 1.45, h1: 'H', d0: 0, d1: 0.37 }],
       info: 'Indų džiovykla tiesiai virš kriauklės, viršuje retai naudojami daiktai.' },
-    { id: 'v-suolas', k: 'virtuve', pav: 'Minkštas suolas su dėže', pirkti: 'Pagal matmenis: 102 × 50 cm, sėdynė 46 cm aukštyje',
+    { id: 'v-suolas', v: 'B', k: 'virtuve', pav: 'Minkštas suolas su dėže', pirkti: 'Pagal matmenis: 102 × 50 cm, sėdynė 46 cm aukštyje',
       t: [{ siena: 'V3', s0: 0.1, s1: 1.12, h0: 0, h1: 0.46, d0: 0, d1: 0.5 }, { siena: 'V3', s0: 0.1, s1: 1.12, h0: 0.46, h1: 0.96, d0: 0, d1: 0.09 }],
       info: 'Dvi pilnos sėdimos vietos. Sėdynės pakeliamos, po jomis apie 130 l dėžė. Atlošas iš vertikalių minkštų juostų, valomas gobelenas.' },
-    { id: 'v-stalas', k: 'virtuve', pav: 'Valgomasis stalas', pirkti: 'Stalviršis 80 × 60 cm užapvalintais kampais, viena koja',
+    { id: 'v-stalas', v: 'B', k: 'virtuve', pav: 'Valgomasis stalas', pirkti: 'Stalviršis 80 × 60 cm užapvalintais kampais, viena koja',
       t: [{ plan: [1.42, 0.12, 2.02, 0.92], h0: 0.71, h1: 0.75 }, { plan: [1.76, 0.4, 1.88, 0.64], h0: 0, h1: 0.71, det: 1 }],
       info: 'Trys žmonės kasdien: du ant suolo, vienas ant taburetės. Viena centrinė koja netrukdo kojoms.' },
-    { id: 'v-kede', k: 'virtuve', pav: 'Taburetė', pirkti: 'Ø 34 cm, aukštis 46 cm', apvalus: 1,
+    { id: 'v-kede', v: 'B', k: 'virtuve', pav: 'Taburetė', pirkti: 'Ø 34 cm, aukštis 46 cm', apvalus: 1,
       t: [{ plan: [1.39, 0.35, 1.73, 0.69], h0: 0, h1: 0.46 }], info: 'Kai nenaudojama, palenda po stalu.' },
     { id: 'v-suns', k: 'virtuve', pav: 'Šuns baras', pirkti: 'Stovas 45 × 25 × 30 cm, 2 plieniniai dubenys Ø 19 cm',
       t: [{ siena: 'V3', s0: 1.14, s1: 1.59, h0: 0, h1: 0.3, d0: 0, d1: 0.25 }],
@@ -136,7 +136,7 @@
     { id: 'k-nisa', k: 'koridorius', pav: 'Įmontuota paltų spinta', pirkti: 'Esama niša 101 × 50 cm: naujos durys, 2 lygiai iki lubų',
       t: [{ plan: [1.07, 4.47, 1.59, 5.48], h0: 0, h1: 'H' }],
       info: 'Esama niša lieka, bet durys kyla iki lubų. Striukės ant dviejų ištraukiamų skersinių, apačioje batai, viršuje lagaminai. Pakabos iki 42 cm.' },
-    { id: 'k-spinta', k: 'koridorius', pav: 'Siaura spinta su raktų niša', pirkti: 'Korpusas 102 × 40 cm, dvi eilės iki lubų',
+    { id: 'k-spinta', v: 'A', k: 'koridorius', pav: 'Siaura spinta su raktų niša', pirkti: 'Korpusas 102 × 40 cm, dvi eilės iki lubų',
       t: [{ siena: 'K5', s0: 1.11, s1: 2.13, h0: 0, h1: 'H', d0: 0, d1: 0.4 }],
       info: 'Dabartinė spinta gilesnė ir žemesnė. Ši tik 40 cm gylio, todėl lieka 80 cm praėjimas. Ąžuolo niša raktams ir telefonui, viduje lizdas siurbliui.' },
     { id: 'k-batai', k: 'koridorius', pav: 'Batų spinta iki lubų', pirkti: 'Korpusas 48 × 20 cm, 4 atlenkiami skyriai, apie 12 porų',
@@ -156,13 +156,13 @@
       t: [{ siena: 'K4', s0: 0.92, s1: 1.72, h0: 0.95, h1: 1.95, d0: 0, d1: 0.02 }], info: 'Šeimos nuotraukos iš kambario sienos gauna savo vietą. 2 cm storio, todėl siauras praėjimas nesumažėja.' },
 
     /* ——— VONIA ——— */
-    { id: 'n-dusas', k: 'vonia', pav: 'Penkiakampis dušas', pirkti: 'Kabina arba stiklai 88 × 90 cm įstrižu įėjimu, 8 mm stiklas, žemas slenkstis', matmuo: '88 × 90 cm, įėjimas 59 cm įstrižai',
+    { id: 'n-dusas', v: 'A', k: 'vonia', pav: 'Penkiakampis dušas', pirkti: 'Kabina arba stiklai 88 × 90 cm įstrižu įėjimu, 8 mm stiklas, žemas slenkstis', matmuo: '88 × 90 cm, įėjimas 59 cm įstrižai',
       t: [{ poly: [[0, 2.5], [0.88, 2.5], [0.88, 2.98], [0.46, 3.4], [0, 3.4]], h0: 0, h1: 2.05 }],
-      info: 'Pakeičia vonią: saugu uošvienei, patogu nuplauti šunį. Atlenkiama sėdynė, turėklas, rankinis dušas prie dabartinio vandens išvado.' },
-    { id: 'n-praustuvas', k: 'vonia', pav: 'Praustuvas virš skalbyklės', pirkti: 'Plokščias praustuvas 60–62 × 50 cm su sifonu gale, skalbyklė 60 × 40–45 × 85 cm',
+      info: 'Pakeičia vonią: saugu vyresniam žmogui, patogu nuplauti šunį. Atlenkiama sėdynė, turėklas, rankinis dušas prie dabartinio vandens išvado.' },
+    { id: 'n-praustuvas', v: 'A', k: 'vonia', pav: 'Praustuvas virš skalbyklės', pirkti: 'Plokščias praustuvas 60–62 × 50 cm su sifonu gale, skalbyklė 60 × 40–45 × 85 cm',
       t: [{ siena: 'N2', s0: 0.9, s1: 1.52, h0: 0, h1: 0.94, d0: 0, d1: 0.5 }],
       info: 'Dabar praustuvo nėra. Skalbyklė slepiasi po plokščiu praustuvu, todėl priešais lieka laisvas takas. Praustuvo kraštas 94 cm aukštyje, tai apie 6–9 cm aukščiau įprasto.' },
-    { id: 'n-spintele', k: 'vonia', pav: 'Veidrodinė spintelė iki lubų', pirkti: 'Veidrodinė dalis 62 × 80 × 15 cm, viršuje spintelė 62 × 30 cm', virs: true,
+    { id: 'n-spintele', v: 'A', k: 'vonia', pav: 'Veidrodinė spintelė iki lubų', pirkti: 'Veidrodinė dalis 62 × 80 × 15 cm, viršuje spintelė 62 × 30 cm', virs: true,
       t: [{ siena: 'N2', s0: 0.9, s1: 1.52, h0: 1.2, h1: 2.0, d0: 0, d1: 0.15 }, { siena: 'N2', s0: 0.9, s1: 1.52, h0: 2.0, h1: 'H', d0: 0, d1: 0.3 }],
       info: 'Kosmetika už veidrodžio, viršuje skalbimo priemonės.' },
     { id: 'n-unitazas', k: 'vonia', pav: 'Pakabinamas unitazas', pirkti: 'Rėmas 50 × 112 cm, unitazas 36 × 50 cm', matmuo: '36 × 50 cm, rėmas 18 cm gylio',
@@ -174,30 +174,61 @@
     { id: 'n-gyvatukas-b', k: 'vonia', pav: 'Rankšluosčių džiovintuvas', pirkti: '50 × 100 cm, pagal esamus išvadus', plokscias: 1,
       t: [{ siena: 'N4', s0: 0.55, s1: 1.05, h0: 0.95, h1: 1.95, d0: 0.02, d1: 0.1 }], info: 'Ant tos pačios sienos kaip dabartinis gyvatukas.' },
 
-    /* ——— UOŠVIENĖS KAMBARYS ——— */
-    { id: 'u-lova', k: 'uosviene', pav: 'Lova su pakeliama dėže', pirkti: 'Čiužinys 120 × 200 cm, rėmas 124 × 219 cm su galvūgaliu',
-      t: [{ plan: [2.68, 0.82, 3.92, 3.01], h0: 0, h1: 0.52 }, { plan: [2.68, 2.86, 3.92, 3.01], h0: 0.52, h1: 1.05, det: 1 }],
-      info: 'Plati viengulė. Galvūgalis atsuktas į langą ir televizorių, virš jo 15 cm lentynėlė akiniams ir telefonui. Po čiužiniu apie 0,5 m³ patalynei.' },
-    { id: 'u-spinta', k: 'uosviene', pav: 'Slankiojanti drabužių spinta', pirkti: '154 × 62 cm iki lubų, 2 varčios, viena bronzinio veidrodžio',
+    /* ——— MIEGAMASIS 1 (raktas kode: uosviene) ——— */
+    { id: 'u-lova', v: 'C', k: 'uosviene', pav: 'Lova su pakeliama dėže', pirkti: 'Čiužinys 90 × 200 cm, rėmas 95 × 219 cm su galvūgaliu',
+      matmuo: '219 × 95 × 52 cm', t: [{ plan: [2.68, 0.82, 3.63, 3.01], h0: 0, h1: 0.52 }, { plan: [2.68, 2.86, 3.63, 3.01], h0: 0.52, h1: 1.05, det: 1 }],
+      info: 'Viengulė su pakeliamu čiužiniu. Gulint matyti langas ir televizorius. Po čiužiniu apie 0,35 m³ patalynei.' },
+    { id: 'u-spinta', v: 'BC', k: 'uosviene', pav: 'Slankiojanti drabužių spinta', pirkti: '154 × 62 cm iki lubų, 2 varčios, viena bronzinio veidrodžio',
       t: [{ siena: 'U4', s0: 0, s1: 1.54, h0: 0, h1: 'H', d0: 0, d1: 0.62 }],
       info: 'Slankiojančios durys nereikalauja vietos priešais. Skersinis paltams, skersinis palaidinėms, lentynos ir antresolė iki lubų.' },
-    { id: 'u-sekcija', k: 'uosviene', pav: 'Televizoriaus sekcija iki lubų', pirkti: 'Ilgis 256 cm, gylis 38 cm: lentynos 50, TV zona 130, spinta 76 cm',
+    { id: 'u-sekcija', v: 'C', k: 'uosviene', pav: 'Televizoriaus sekcija iki lubų', pirkti: 'Ilgis 256 cm, gylis 38 cm: lentynos 50, TV zona 130, spinta 76 cm',
       t: [{ siena: 'U3', s0: 2.25, s1: 3.01, h0: 0, h1: 'H', d0: 0, d1: 0.38 }, { siena: 'U3', s0: 0.95, s1: 2.25, h0: 0.2, h1: 0.62, d0: 0, d1: 0.38 },
         { siena: 'U3', s0: 0.95, s1: 2.25, h0: 2.05, h1: 'H', d0: 0, d1: 0.38, virs: 1 }, { siena: 'U3', s0: 0.45, s1: 0.95, h0: 0, h1: 'H', d0: 0, d1: 0.38 }], matmuo: '256 × 38 × iki lubų',
       info: 'Vienas baldas vietoj penkių: knygų lentynos, pakabinama komoda, spinta patalynei ir viršutinės spintelės. Ąžuolo juostelių nugarėlė slepia laidus.' },
-    { id: 'u-tv', k: 'uosviene', pav: 'Televizorius 43″', pirkti: '96 × 56 cm, pasukamas laikiklis VESA 200', plokscias: 1,
+    { id: 'u-tv', v: 'C', k: 'uosviene', pav: 'Televizorius 43″', pirkti: '96 × 56 cm, pasukamas laikiklis VESA 200', plokscias: 1,
       t: [{ siena: 'U3', s0: 1.12, s1: 2.08, h0: 0.88, h1: 1.44, d0: 0.05, d1: 0.11 }],
       info: 'Centras 1,16 m aukštyje. Laikiklis pasukamas ir į pagalvę (apie 2,1 m), ir į fotelį (apie 2,3 m).' },
-    { id: 'u-fotelis', k: 'uosviene', pav: 'Fotelis prie lango', pirkti: 'Kompaktiškas, iki 64 × 78 × 76 cm',
+    { id: 'u-fotelis', v: 'BC', k: 'uosviene', pav: 'Fotelis prie lango', pirkti: 'Kompaktiškas, iki 64 × 78 × 76 cm',
       t: [{ plan: [2.72, 0.14, 3.5, 0.78], h0: 0, h1: 0.76 }],
       info: 'Skaitymo kampas dienos šviesoje. Matmuo pagal parduodamą modelį (IKEA EKENÄSET 64 × 78 × 76 cm). Didesnis fotelis netilps.' },
-    { id: 'u-stalelis', k: 'uosviene', pav: 'Arbatos staliukas', pirkti: 'Ø 42 cm, aukštis 55 cm', apvalus: 1,
+    { id: 'u-stalelis', v: 'BC', k: 'uosviene', pav: 'Arbatos staliukas', pirkti: 'Ø 42 cm, aukštis 55 cm', apvalus: 1,
       t: [{ plan: [3.56, 0.2, 3.98, 0.62], h0: 0, h1: 0.55 }], info: 'Pasiekiamas iš fotelio. Lengvai perstatomas prie lovos.' },
-    { id: 'u-lentyna', k: 'uosviene', pav: 'Lentynėlė palei lovą', pirkti: 'Ąžuolas 190 × 12 cm', plokscias: 1,
+    { id: 'u-lentyna', v: 'C', k: 'uosviene', pav: 'Lentynėlė palei lovą', pirkti: 'Ąžuolas 190 × 12 cm', plokscias: 1,
       t: [{ siena: 'U1', s0: 1.52, s1: 3.42, h0: 1.02, h1: 1.05, d0: 0, d1: 0.12 }], info: 'Naktinio staliuko vietoje: knyga, stiklinė, nuotraukos.' },
     { id: 'u-radiatorius', k: 'uosviene', pav: 'Radiatorius (esamas)', esamas: 1,
       t: [{ siena: 'U2', s0: 0.66, s1: 1.86, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukoje uždengtas. Išmatuok prieš užsakydamas.' }
   ];
+
+  /* Papildomi variantų baldai (v – kuriuose variantuose naudojami) */
+  const lovos = (v, y, info) => ({ id: 'u-lova', v, k: 'uosviene', pav: 'Viengulė lova su pakeliama dėže', pirkti: 'Čiužinys 90 × 200 cm, rėmas 95 × 219 cm su galvūgaliu', matmuo: '219 × 95 × 52 cm', t: [{ plan: [4.15, y, 5.1, y + 2.19], h0: 0, h1: 0.52 }, { plan: [4.15, y + 2.04, 5.1, y + 2.19], h0: 0.52, h1: 1.05, det: 1 }], info });
+  B.baldai.push(
+    { id: 'v-indaplove', v: 'A', k: 'virtuve', pav: 'Indaplovė 45 cm ir butelių stalčius', pirkti: 'Įmontuojama indaplovė 45 cm, ištraukiama 15 cm spintelė, šalia 10 cm niša skardoms', matmuo: '70 × 60 × 90 cm (45 + 15 + 10)', t: [{ siena: 'V1', s0: 1.5, s1: 2.2, h0: 0, h1: 0.9, d0: 0, d1: 0.6 }], info: 'Indaplovė telpa, nes stalčiai persikelia prie lango. Žarnos eina už viryklės iki kriauklės kampo, apie 1,5 m. Atidarius durelės siekia 1,3 m nuo sienos, tad artimesnę taburetę reikia patraukti.' },
+    { id: 'v-palange', v: 'A', k: 'virtuve', pav: 'Stalviršis, einantis per visą palangę', pirkti: 'Teraco arba kvarco plokštė 187 × 50 cm, 4 cm storio, su grotelėmis virš radiatoriaus', matmuo: '187 × 50 × 90 cm', t: [{ plan: [0.6, 0, 2.47, 0.5], h0: 0.86, h1: 0.9 }], info: 'Viena ištisinė plokštė nuo viryklės iki dešinės sienos, palangė tampa jos dalimi. Prie lango dvi vietos pusryčiams, vakare tai antras darbo paviršius. Pro groteles šiluma kyla prie stiklo.' },
+    { id: 'v-stalciai2', v: 'A', k: 'virtuve', pav: 'Stalčiai palangės gale', pirkti: 'Korpusas 52 × 46 cm, 3 stalčiai', t: [{ siena: 'V2', s0: 1.95, s1: 2.47, h0: 0, h1: 0.86, d0: 0, d1: 0.48 }], info: 'Įrankiai, indai ir puodai. Kartu laiko stalviršio galą.' },
+    { id: 'v-kedes', v: 'A', lengvas: 1, k: 'virtuve', pav: 'Dvi pusbario taburetės', pirkti: 'Sėdynė 65 cm aukštyje, Ø 34 cm, su kojų atrama', matmuo: 'Ø 34 × 65 cm, 2 vnt.', t: [{ plan: [0.9, 0.3, 1.24, 0.64], h0: 0, h1: 0.65 }, { plan: [1.44, 0.3, 1.78, 0.64], h0: 0, h1: 0.65 }], info: 'Palenda po stalviršiu. 90 cm stalviršiui reikia būtent 63–66 cm sėdynės.' },
+    { id: 'v-baras', v: 'C', k: 'virtuve', pav: 'Palangės stalviršis su kampu trims', pirkti: 'Teraco arba kvarco plokštė 187 × 45 cm ir kampas 67 × 40 cm', matmuo: '187 × 45 ir 67 × 40 × 90 cm', t: [{ plan: [0.6, 0, 2.47, 0.45], h0: 0.86, h1: 0.9 }, { plan: [2.07, 0.45, 2.47, 1.12], h0: 0.86, h1: 0.9 }, { plan: [2.07, 1.09, 2.47, 1.12], h0: 0, h1: 0.86, det: 1 }], info: 'Ištisinė plokštė pereina palangę ir pasuka palei dešinę sieną. Trys vietos, matyti ir langas, ir vienas kitas.' },
+    { id: 'v-kedes', v: 'C', lengvas: 1, k: 'virtuve', pav: 'Trys pusbario taburetės', pirkti: 'Sėdynė 65 cm aukštyje, Ø 34 cm, su kojų atrama', matmuo: 'Ø 34 × 65 cm, 3 vnt.', t: [{ plan: [0.86, 0.26, 1.2, 0.6], h0: 0, h1: 0.65 }, { plan: [1.4, 0.26, 1.74, 0.6], h0: 0, h1: 0.65 }, { plan: [1.9, 0.66, 2.24, 1.0], h0: 0, h1: 0.65 }], info: 'Palenda po stalviršiu, todėl vidurys lieka laisvas.' },
+    { id: 'k-batai2', v: 'B', k: 'koridorius', pav: 'Žema batų spinta su lentyna raktams', pirkti: 'Korpusas 102 × 20 × 105 cm, 4 atlenkiami skyriai, apie 14 porų', t: [{ siena: 'K5', s0: 1.11, s1: 2.13, h0: 0, h1: 1.05, d0: 0, d1: 0.2 }], info: 'Ąžuolo viršus raktams ir telefonui. Tik 20 cm gylio, todėl takas čia 100 cm.' },
+    { id: 'k-virsut', v: 'B', k: 'koridorius', pav: 'Viršutinės spintelės ir juostelių siena', pirkti: 'Spintelės 102 × 20 cm iki lubų, ąžuolo juostelių plokštė su 4 kabliukais', virs: true, t: [{ siena: 'K5', s0: 1.11, s1: 2.13, h0: 2.05, h1: 'H', d0: 0, d1: 0.2 }], info: 'Kepurės ir šalikai viršuje, po jomis šviesos linija ir kabliukai svečių striukėms.' },
+    { id: 'n-vonia', v: 'B', k: 'vonia', pav: 'Vonia 150 × 70 su stiklu', pirkti: 'Vonia 150 × 70 cm, sienelė 80 × 140 cm', matmuo: '150 × 70 × 58 cm', t: [{ plan: [0, 2.5, 1.52, 3.2], h0: 0, h1: 0.58 }], info: 'Lieka dabartinėje vietoje, prie to paties maišytuvo ir sifono. Stiklo sienelė leidžia praustis po dušu.' },
+    { id: 'n-prausiklis', v: 'B', k: 'vonia', pav: 'Mažas praustuvas', pirkti: 'Pakabinamas 45 × 28 cm', t: [{ siena: 'N3', s0: 0.72, s1: 1.17, h0: 0.72, h1: 0.86, d0: 0, d1: 0.28 }], info: 'Rankoms ir dantims. Atsiranda vietoj skalbyklės.' },
+    { id: 'n-spintele2', v: 'B', k: 'vonia', pav: 'Veidrodinė spintelė', pirkti: '45 × 80 × 13 cm', virs: true, t: [{ siena: 'N3', s0: 0.72, s1: 1.17, h0: 1.2, h1: 2.0, d0: 0, d1: 0.13 }], info: 'Kosmetika ir vaistai už veidrodžio.' },
+    lovos('A', 2.12, 'Lova nebestovi kambario viduryje: ji kampe prie spintos sienos, toliau nuo lango ir radiatoriaus. Gulint matyti langas ir televizorius. Po čiužiniu apie 0,35 m³ patalynei.'),
+    lovos('B', 0.32, 'Lova stovi palei dešinę sieną. Dieną su pagalvėmis prie sienos ji tampa sofa priešais televizorių. Galvūgalis toliau nuo lango.'),
+    { id: 'u-pertvara', v: 'A', k: 'uosviene', pav: 'Ąžuolo juostelių pertvarėlė', pirkti: '95 × 4 cm, aukštis 125 cm', t: [{ plan: [4.15, 2.06, 5.1, 2.1], h0: 0, h1: 1.25 }], info: 'Atskiria miegojimo kampą nuo svetainės dalies, bet praleidžia šviesą.' },
+    { id: 'u-spinta', v: 'A', k: 'uosviene', pav: 'Slankiojanti drabužių spinta', pirkti: '154 × 62 cm iki lubų, 2 varčios, viena bronzinio veidrodžio', t: [{ siena: 'U1', s0: 0.87, s1: 2.41, h0: 0, h1: 'H', d0: 0, d1: 0.62 }], info: 'Stovi už atidarytų durų, tad įėjus jos beveik nesimato. Slankiojančios durys, skersiniai, lentynos ir antresolė iki lubų.' },
+    { id: 'u-sekcija', v: 'A', k: 'uosviene', pav: 'Televizoriaus siena su lentynomis', pirkti: 'Ilgis 180 cm, gylis 38 cm: TV zona 130, lentynos 50 cm', matmuo: '180 × 38 cm, iki lubų', t: [{ siena: 'U1', s0: 2.91, s1: 4.21, h0: 0.2, h1: 0.62, d0: 0, d1: 0.38 }, { siena: 'U1', s0: 2.91, s1: 4.21, h0: 2.05, h1: 'H', d0: 0, d1: 0.38, virs: 1 }, { siena: 'U1', s0: 2.41, s1: 2.91, h0: 0, h1: 'H', d0: 0, d1: 0.38 }], info: 'Pakabinama komoda, spintelės iki lubų ir knygų lentynos. Lentynos stovi tarp spintos ir televizoriaus, kad spinta neužstotų ekrano gulinčiam.' },
+    { id: 'u-tv', v: 'A', k: 'uosviene', pav: 'Televizorius 43″', pirkti: '96 × 56 cm, pasukamas laikiklis VESA 200', plokscias: 1, t: [{ siena: 'U1', s0: 3.08, s1: 4.04, h0: 0.88, h1: 1.44, d0: 0.05, d1: 0.11 }], info: 'Priešais fotelį, apie 1,9 m. Pasukamas laikiklis nukreipia ekraną į lovą, nuo pagalvės apie 3,6 m.' },
+    { id: 'u-fotelis', v: 'A', k: 'uosviene', pav: 'Fotelis prie lango', pirkti: 'Iki 64 × 78 × 76 cm', t: [{ plan: [4.28, 0.46, 5.06, 1.1], h0: 0, h1: 0.76 }], info: 'Svetainės dalis: fotelis žiūri į televizorių, langas iš šono, tad ekrane nėra atspindžio.' },
+    { id: 'u-stalelis', v: 'A', k: 'uosviene', pav: 'Arbatos staliukas', pirkti: 'Ø 42 cm, aukštis 55 cm', apvalus: 1, t: [{ plan: [4.56, 1.24, 4.98, 1.66], h0: 0, h1: 0.55 }], info: 'Pasiekiamas iš fotelio.' },
+    { id: 'u-naktinis', v: 'A', k: 'uosviene', pav: 'Naktinis staliukas', pirkti: '30 × 32 × 50 cm, 2 stalčiai', t: [{ plan: [3.8, 4.0, 4.1, 4.32], h0: 0, h1: 0.5 }], info: 'Prie pagalvės, pasiekiamas gulint.' },
+    { id: 'u-lentyna', v: 'A', k: 'uosviene', pav: 'Lentynėlė palei lovą', pirkti: 'Ąžuolas 190 × 12 cm', plokscias: 1, t: [{ siena: 'U3', s0: 2.21, s1: 4.11, h0: 1.02, h1: 1.05, d0: 0, d1: 0.12 }], info: 'Knyga, stiklinė, nuotraukos.' },
+    { id: 'u-virs', v: 'A', k: 'uosviene', pav: 'Spintelės virš galvūgalio', pirkti: '95 × 30 cm, nuo 2,05 m iki lubų', virs: true, t: [{ siena: 'U4', s0: 0.02, s1: 0.97, h0: 2.05, h1: 'H', d0: 0, d1: 0.3 }], info: 'Sezoninė patalynė ir lagaminas.' },
+    { id: 'u-sekcija', v: 'B', k: 'uosviene', pav: 'Televizoriaus siena su spinta patalynei', pirkti: 'Ilgis 206 cm, gylis 38 cm: spinta 76, TV zona 130 cm', matmuo: '206 × 38 cm, iki lubų', t: [{ siena: 'U1', s0: 1.32, s1: 2.08, h0: 0, h1: 'H', d0: 0, d1: 0.38 }, { siena: 'U1', s0: 2.08, s1: 3.38, h0: 0.2, h1: 0.62, d0: 0, d1: 0.38 }, { siena: 'U1', s0: 2.08, s1: 3.38, h0: 2.05, h1: 'H', d0: 0, d1: 0.38, virs: 1 }], info: 'Spinta patalynei, pakabinama komoda ir viršutinės spintelės. Ąžuolo juostelės slepia laidus.' },
+    { id: 'u-tv', v: 'B', k: 'uosviene', pav: 'Televizorius 43″', pirkti: '96 × 56 cm, pasukamas laikiklis VESA 200', plokscias: 1, t: [{ siena: 'U1', s0: 2.25, s1: 3.21, h0: 0.88, h1: 1.44, d0: 0.05, d1: 0.11 }], info: 'Tiesiai priešais lovą, apie 1,9 m sėdint ant jos kaip ant sofos.' },
+    { id: 'u-komoda', v: 'B', k: 'uosviene', pav: 'Naktinė komoda', pirkti: '50 × 40 × 63 cm, 3 stalčiai', t: [{ siena: 'U3', s0: 2.56, s1: 3.06, h0: 0, h1: 0.63, d0: 0, d1: 0.4 }], info: 'Prie pat galvūgalio: vaistai, akiniai, vanduo. Iki spintos lieka 65 cm.' },
+    { id: 'u-lentyna', v: 'B', k: 'uosviene', pav: 'Lentynėlė palei lovą', pirkti: 'Ąžuolas 190 × 12 cm', plokscias: 1, t: [{ siena: 'U3', s0: 0.41, s1: 2.31, h0: 1.02, h1: 1.05, d0: 0, d1: 0.12 }], info: 'Naktinio staliuko vietoje: knyga, stiklinė, nuotraukos.' }
+  );
 
   /* ELEKTRA. h – prietaiso CENTRO aukštis nuo švarių grindų. s – atstumas nuo kairiojo sienos kampo.
      Lubų taškai nurodomi plane {x,y}. sk – modulių skaičius rėmelyje. gr – automato grupė. */
@@ -214,12 +245,12 @@
     { id: 'V-R4', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.74, h: 2.2, sk: 1, gr: 'A4', pav: 'Gartraukis (viršutinėje spintelėje)' },
     { id: 'V-R5', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 2.1, h: 1.64, sk: 1, gr: 'A4', pav: 'Mikrobangų krosnelė (nišoje)' },
     { id: 'V-R6', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.78, h: 0.12, sk: 1, gr: 'A4', pav: 'Viryklės uždegimas (už cokolio)' },
-    { id: 'V-R7', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.95, h: 0.12, sk: 1, gr: 'A5', pav: 'Rezervas 45 cm indaplovei (už cokolio)' },
+    { id: 'V-R7', v: 'BC', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.95, h: 0.12, sk: 1, gr: 'A5', pav: 'Rezervas 45 cm indaplovei (už cokolio)' },
     { id: 'V-J1', k: 'virtuve', tipas: 'jungiklis', siena: 'V3', s: 2.25, h: 1.05, sk: 3, gr: 'A1', pav: 'Lubos · stalviršis · stalas ir naktinė' },
     { id: 'V-L1', k: 'virtuve', tipas: 'sviestuvas', x: 1.0, y: 0.45, gr: 'A1', pav: 'Lubų taškas virš darbo zonos, 7 W, 2700 K' },
     { id: 'V-L2', k: 'virtuve', tipas: 'sviestuvas', x: 1.0, y: 1.2, gr: 'A1', pav: 'Lubų taškas virš tako, 7 W, 2700 K' },
     { id: 'V-L3', k: 'virtuve', tipas: 'sviestuvas', x: 2.03, y: 1.95, gr: 'A1', pav: 'Lubų taškas prie durų, 7 W, 2700 K' },
-    { id: 'V-L4', k: 'virtuve', tipas: 'sviestuvas', x: 1.72, y: 0.52, gr: 'A1', pav: 'Pakabinamas virš stalo, gaubto apačia 1,50 m' },
+    { id: 'V-L4', v: 'B', k: 'virtuve', tipas: 'sviestuvas', x: 1.64, y: 0.64, gr: 'A1', pav: 'Pakabinamas virš stalo, gaubto apačia 1,50 m' },
     { id: 'V-L5', k: 'virtuve', tipas: 'led', siena: 'V1', s: 1.85, h: 1.44, il: 0.68, gr: 'A1', pav: 'LED po spintele, 0,68 m, CRI 95' },
     { id: 'V-L6', k: 'virtuve', tipas: 'led', siena: 'V1', s: 0.46, h: 1.44, il: 0.8, gr: 'A1', pav: 'LED virš kriauklės, 0,80 m, CRI 95' },
     { id: 'V-L7', k: 'virtuve', tipas: 'led', siena: 'V3', s: 0.62, h: 1.78, il: 0.95, gr: 'A1', pav: 'LED virš magnetukų paveikslo' },
@@ -233,42 +264,73 @@
     { id: 'K-J3', k: 'koridorius', tipas: 'jungiklis', siena: 'K4', s: 0.82, h: 1.05, sk: 1, gr: 'A1', pav: 'Prie virtuvės durų, kryžminis su K-J1 ir K-J2' },
     { id: 'K-J4', k: 'koridorius', tipas: 'jungiklis', siena: 'K2', s: 1.22, h: 1.05, sk: 1, gr: 'A1', pav: 'Vonia: dvigubas klavišas, lubos · veidrodis (ventiliatorių valdo drėgmė)' },
     { id: 'K-R1', k: 'koridorius', tipas: 'lizdas', siena: 'K1', s: 1.6, h: 0.3, sk: 1, gr: 'A6', pav: 'Siurblys, bendras' },
-    { id: 'K-R2', k: 'koridorius', tipas: 'lizdas', siena: 'K5', s: 1.35, h: 1.12, sk: 2, gr: 'A6', pav: 'Raktų niša: telefonas (USB-C), belaidis siurblys' },
+    { id: 'K-R2', v: 'A', k: 'koridorius', tipas: 'lizdas', siena: 'K5', s: 1.35, h: 1.12, sk: 2, gr: 'A6', pav: 'Raktų niša: telefonas (USB-C), belaidis siurblys' },
     { id: 'K-R3', k: 'koridorius', tipas: 'lizdas', x: 1.33, y: 5.48, h: 2.25, siena0: 'nišoje, šoninė sienelė', sk: 2, gr: 'A6', pav: 'Maršrutizatorius nišos viršuje' },
     { id: 'K-N1', k: 'koridorius', tipas: 'rysys', x: 1.45, y: 5.48, h: 2.25, siena0: 'nišoje, šoninė sienelė', sk: 1, gr: 'A7', pav: 'Interneto įvadas (optika ir 4 × LAN)' },
     { id: 'K-L1', k: 'koridorius', tipas: 'sviestuvas', x: 3.5, y: 5.02, il: 3.0, gr: 'A1', pav: 'Šviesos linija lubose, 3,0 m, 2700 K' },
     { id: 'K-L2', k: 'koridorius', tipas: 'sviestuvas', x: 2.03, y: 3.5, h: 2.1, il: 1.6, gyl: 1, gr: 'A1', pav: 'Ąžuolo vartų linija, 1,6 m' },
     { id: 'K-L3', k: 'koridorius', tipas: 'led', siena: 'K1', s: 1.1, h: 1.7, il: 0.7, gr: 'A1', pav: 'Veidrodžio kontūras, išvadas už veidrodžio' },
-    { id: 'K-L4', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.37, h: 1.4, il: 0.46, gr: 'A1', pav: 'Raktų nišos LED' },
+    { id: 'K-L4', v: 'A', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.37, h: 1.4, il: 0.46, gr: 'A1', pav: 'Raktų nišos LED' },
     { id: 'K-L5', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.62, h: 0.07, il: 1.0, gr: 'A1', pav: 'Cokolio naktinė šviesa su judesio jutikliu' },
     { id: 'K-D1', k: 'koridorius', tipas: 'jutiklis', x: 2.05, y: 5.02, gr: 'A6', pav: 'Judesio jutiklis lubose' },
     { id: 'K-D2', k: 'koridorius', tipas: 'jutiklis', x: 3.05, y: 4.66, gr: 'A6', pav: 'Dūmų detektorius' },
     /* Vonia: visi taškai už 0,6 m nuo dušo krašto arba saugios įtampos */
-    { id: 'N-R1', k: 'vonia', tipas: 'lizdas', siena: 'N3', s: 0.6, h: 0.45, sk: 1, gr: 'A8', pav: 'Skalbyklė, IP44, atskira 30 mA relė' },
-    { id: 'N-R2', k: 'vonia', tipas: 'lizdas', siena: 'N3', s: 0.72, h: 1.2, sk: 1, gr: 'A8', pav: 'Plaukų džiovintuvas, IP44' },
+    { id: 'N-R1', v: 'A', k: 'vonia', tipas: 'lizdas', siena: 'N3', s: 0.6, h: 0.45, sk: 1, gr: 'A8', pav: 'Skalbyklė, IP44, atskira 30 mA relė' },
+    { id: 'N-R2', v: 'A', k: 'vonia', tipas: 'lizdas', siena: 'N3', s: 0.72, h: 1.2, sk: 1, gr: 'A8', pav: 'Plaukų džiovintuvas, IP44' },
     { id: 'N-R3', k: 'vonia', tipas: 'isvadas', siena: 'N4', s: 0.45, h: 0.95, gr: 'A8', pav: 'Rezervinis išvadas gyvatuko tenui vasarai' },
     { id: 'N-L1', k: 'vonia', tipas: 'sviestuvas', x: 1.2, y: 3.75, gr: 'A1', pav: 'Lubų taškas, 7 W, 3000 K, IP44' },
-    { id: 'N-L2', k: 'vonia', tipas: 'sviestuvas', x: 0.44, y: 2.95, gr: 'A1', pav: 'Lubų taškas virš dušo, IP65, 12 V' },
-    { id: 'N-L3', k: 'vonia', tipas: 'led', siena: 'N2', s: 1.21, h: 1.18, il: 0.6, gr: 'A1', pav: 'LED po veidrodžiu, 12 V, IP44' },
+    { id: 'N-L2', v: 'A', k: 'vonia', tipas: 'sviestuvas', x: 0.44, y: 2.95, gr: 'A1', pav: 'Lubų taškas virš dušo, IP65, 12 V' },
+    { id: 'N-L3', v: 'A', k: 'vonia', tipas: 'led', siena: 'N2', s: 1.21, h: 1.18, il: 0.6, gr: 'A1', pav: 'LED po veidrodžiu, 12 V, IP44' },
     { id: 'N-L4', k: 'vonia', tipas: 'led', siena: 'N1', s: 0.61, h: 1.47, il: 0.68, gr: 'A1', pav: 'LED nišoje virš unitazo, 12 V' },
     { id: 'N-V1', k: 'vonia', tipas: 'isvadas', siena: 'N2', s: 0.75, h: 2.2, gr: 'A8', pav: 'Ventiliatorius 12 V su drėgmės jutikliu (dušo zona)' },
-    { id: 'N-D1', k: 'vonia', tipas: 'jutiklis', siena: 'N2', s: 1.46, h: 0.05, gr: 'A7', pav: 'Vandens nuotėkio jutiklis po skalbykle' },
-    /* Uošvienės kambarys */
-    { id: 'U-J1', k: 'uosviene', tipas: 'jungiklis', siena: 'U1', s: 0.92, h: 1.05, sk: 2, gr: 'A1', pav: 'Prie durų: lubos · sekcijos LED' },
-    { id: 'U-J2', k: 'uosviene', tipas: 'jungiklis', siena: 'U1', s: 1.62, h: 0.82, sk: 1, gr: 'A1', pav: 'Prie pagalvės, perjungiklis su U-J1' },
-    { id: 'U-R1', k: 'uosviene', tipas: 'lizdas', siena: 'U1', s: 1.8, h: 0.82, sk: 2, gr: 'A6', pav: 'Prie pagalvės: telefonas (USB-C), šildoma antklodė' },
-    { id: 'U-R2', k: 'uosviene', tipas: 'lizdas', siena: 'U1', s: 3.72, h: 0.3, sk: 2, gr: 'A6', pav: 'Už fotelio: toršeras, įkroviklis' },
-    { id: 'U-R3', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 1.6, h: 1.16, sk: 3, gr: 'A6', pav: 'Už televizoriaus' },
-    { id: 'U-N1', k: 'uosviene', tipas: 'rysys', siena: 'U3', s: 1.82, h: 1.16, sk: 2, gr: 'A7', pav: 'Internetas ir TV antena už televizoriaus' },
-    { id: 'U-R4', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 1.2, h: 0.42, sk: 2, gr: 'A6', pav: 'Komodoje: priedėlis, lempa' },
-    { id: 'U-R5', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 3.36, h: 0.3, sk: 1, gr: 'A6', pav: 'Siurblys, bendras' },
+    { id: 'N-D1', v: 'A', k: 'vonia', tipas: 'jutiklis', siena: 'N2', s: 1.46, h: 0.05, gr: 'A7', pav: 'Vandens nuotėkio jutiklis po skalbykle' },
+    /* Miegamasis 1 */
+    { id: 'U-J1', v: 'BC', k: 'uosviene', tipas: 'jungiklis', siena: 'U1', s: 0.92, h: 1.05, sk: 2, gr: 'A1', pav: 'Prie durų: lubos · sekcijos LED' },
+    { id: 'U-J2', v: 'C', k: 'uosviene', tipas: 'jungiklis', siena: 'U1', s: 1.62, h: 0.82, sk: 1, gr: 'A1', pav: 'Prie pagalvės, perjungiklis su U-J1' },
+    { id: 'U-R1', v: 'C', k: 'uosviene', tipas: 'lizdas', siena: 'U1', s: 1.8, h: 0.82, sk: 2, gr: 'A6', pav: 'Prie pagalvės: telefonas (USB-C), šildoma antklodė' },
+    { id: 'U-R2', v: 'C', k: 'uosviene', tipas: 'lizdas', siena: 'U1', s: 3.72, h: 0.3, sk: 2, gr: 'A6', pav: 'Už fotelio: toršeras, įkroviklis' },
+    { id: 'U-R3', v: 'C', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 1.6, h: 1.16, sk: 3, gr: 'A6', pav: 'Už televizoriaus' },
+    { id: 'U-N1', v: 'C', k: 'uosviene', tipas: 'rysys', siena: 'U3', s: 1.82, h: 1.16, sk: 2, gr: 'A7', pav: 'Internetas ir TV antena už televizoriaus' },
+    { id: 'U-R4', v: 'C', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 1.2, h: 0.42, sk: 2, gr: 'A6', pav: 'Komodoje: priedėlis, lempa' },
+    { id: 'U-R5', v: 'C', k: 'uosviene', tipas: 'lizdas', siena: 'U3', s: 3.36, h: 0.3, sk: 1, gr: 'A6', pav: 'Siurblys, bendras' },
     { id: 'U-L1', k: 'uosviene', tipas: 'sviestuvas', x: 3.9, y: 1.95, gr: 'A1', pav: 'Lubų šviestuvas Ø 50 cm, 24 W, reguliuojamas' },
-    { id: 'U-L2', k: 'uosviene', tipas: 'led', siena: 'U3', s: 1.6, h: 2.03, il: 1.26, gr: 'A1', pav: 'LED virš televizoriaus, 1,26 m' },
-    { id: 'U-L3', k: 'uosviene', tipas: 'sviestuvas', siena: 'U1', s: 1.75, h: 1.42, gr: 'A1', pav: 'Skaitymo bra prie galvūgalio' },
-    { id: 'U-L4', k: 'uosviene', tipas: 'led', siena: 'U4', s: 0.77, h: 2.38, il: 1.4, gr: 'A1', pav: 'Spintos vidaus LED, išvadas viršuje' },
-    { id: 'U-L5', k: 'uosviene', tipas: 'led', x: 3.9, y: 1.9, h: 0.1, il: 1.8, gyl: 1, gr: 'A1', pav: 'Naktinė šviesa po lova su judesio jutikliu' },
+    { id: 'U-L2', v: 'C', k: 'uosviene', tipas: 'led', siena: 'U3', s: 1.6, h: 2.03, il: 1.26, gr: 'A1', pav: 'LED virš televizoriaus, 1,26 m' },
+    { id: 'U-L3', v: 'C', k: 'uosviene', tipas: 'sviestuvas', siena: 'U1', s: 1.75, h: 1.42, gr: 'A1', pav: 'Skaitymo bra prie galvūgalio' },
+    { id: 'U-L4', v: 'BC', k: 'uosviene', tipas: 'led', siena: 'U4', s: 0.77, h: 2.38, il: 1.4, gr: 'A1', pav: 'Spintos vidaus LED, išvadas viršuje' },
+    { id: 'U-L5', v: 'C', k: 'uosviene', tipas: 'led', x: 3.61, y: 1.9, h: 0.1, il: 1.8, gyl: 1, gr: 'A1', pav: 'Naktinė šviesa po lova su judesio jutikliu' },
     { id: 'U-D1', k: 'uosviene', tipas: 'jutiklis', x: 3.05, y: 3.6, gr: 'A6', pav: 'Dūmų detektorius' }
   ];
+
+  const lempa = (v, x, y, pav) => ({ id: 'V-L4', v, k: 'virtuve', tipas: 'sviestuvas', x, y, gr: 'A1', pav });
+  const E = (v, k, id, tipas, siena, s, h, gr, pav, o) => Object.assign({ id, v, k, tipas, siena, s, h, gr, pav }, o);
+  B.elektra.push(lempa('A', 1.25, 0.42, 'Pakabinamas virš palangės stalviršio, gaubto apačia 1,50 m'), lempa('C', 1.25, 0.42, 'Pakabinamas virš baro, gaubto apačia 1,50 m'),
+    E('A', 'virtuve', 'V-R7', 'lizdas', 'V1', 1.95, 0.12, 'A5', 'Indaplovė (už cokolio)', { sk: 1 }),
+    E('B', 'koridorius', 'K-R2', 'lizdas', 'K5', 1.35, 1.16, 'A6', 'Virš batų spintos: telefonas (USB-C), belaidis siurblys', { sk: 2 }), E('B', 'koridorius', 'K-L4', 'led', 'K5', 1.62, 2.04, 'A1', 'LED po viršutinėmis spintelėmis', { il: 0.96 }),
+    E('B', 'vonia', 'N-R2', 'lizdas', 'N4', 0.32, 1.32, 'A8', 'Plaukų džiovintuvas, IP44, toliau nei 0,6 m nuo vonios', { sk: 1 }), { id: 'N-L2', v: 'B', k: 'vonia', tipas: 'sviestuvas', x: 0.6, y: 2.85, gr: 'A1', pav: 'Lubų taškas virš vonios, IP65, 12 V' }, E('B', 'vonia', 'N-L3', 'led', 'N3', 0.945, 1.18, 'A1', 'LED po veidrodžiu, 12 V, IP44', { il: 0.4 }),
+    /* Miegamasis 1, 1 variantas */
+    E('A', 'uosviene', 'U-J1', 'jungiklis', 'U4', 1.5, 1.05, 'A1', 'Prie durų rankenos: lubos · sekcijos LED', { sk: 2 }), E('A', 'uosviene', 'U-J2', 'jungiklis', 'U3', 4.08, 0.82, 'A1', 'Prie pagalvės, perjungiklis su U-J1', { sk: 1 }), E('A', 'uosviene', 'U-R1', 'lizdas', 'U3', 3.9, 0.82, 'A6', 'Prie pagalvės: telefonas (USB-C), šildoma antklodė', { sk: 2 }), E('A', 'uosviene', 'U-L3', 'sviestuvas', 'U3', 3.88, 1.42, 'A1', 'Skaitymo bra prie galvūgalio'),
+    E('A', 'uosviene', 'U-R2', 'lizdas', 'U3', 1.45, 0.3, 'A6', 'Prie fotelio: toršeras, įkroviklis', { sk: 2 }), E('A', 'uosviene', 'U-R3', 'lizdas', 'U1', 3.56, 1.16, 'A6', 'Už televizoriaus', { sk: 3 }), E('A', 'uosviene', 'U-N1', 'rysys', 'U1', 3.78, 1.16, 'A7', 'Internetas ir TV antena už televizoriaus', { sk: 2 }), E('A', 'uosviene', 'U-R4', 'lizdas', 'U1', 3.16, 0.42, 'A6', 'Komodoje: priedėlis, lempa', { sk: 2 }), E('A', 'uosviene', 'U-R5', 'lizdas', 'U4', 1.2, 0.3, 'A6', 'Už naktinio staliuko: lempa, siurblys', { sk: 2 }),
+    E('A', 'uosviene', 'U-L2', 'led', 'U1', 3.56, 2.03, 'A1', 'LED virš televizoriaus, 1,26 m', { il: 1.26 }), E('A', 'uosviene', 'U-L4', 'led', 'U1', 1.64, 2.38, 'A1', 'Spintos vidaus LED, išvadas viršuje', { il: 1.4 }), { id: 'U-L5', v: 'A', k: 'uosviene', tipas: 'led', x: 4.17, y: 3.2, h: 0.1, il: 1.8, gyl: 1, gr: 'A1', pav: 'Naktinė šviesa po lova su judesio jutikliu' },
+    /* Miegamasis 1, 2 variantas */
+    E('B', 'uosviene', 'U-J2', 'jungiklis', 'U3', 2.28, 0.82, 'A1', 'Prie pagalvės, perjungiklis su U-J1', { sk: 1 }), E('B', 'uosviene', 'U-R1', 'lizdas', 'U3', 2.1, 0.82, 'A6', 'Prie pagalvės: telefonas (USB-C), šildoma antklodė', { sk: 2 }), E('B', 'uosviene', 'U-L3', 'sviestuvas', 'U3', 2.08, 1.42, 'A1', 'Skaitymo bra prie galvūgalio'), E('B', 'uosviene', 'U-R2', 'lizdas', 'U1', 3.72, 0.3, 'A6', 'Už fotelio: toršeras, įkroviklis', { sk: 2 }),
+    E('B', 'uosviene', 'U-R3', 'lizdas', 'U1', 2.73, 1.16, 'A6', 'Už televizoriaus', { sk: 3 }), E('B', 'uosviene', 'U-N1', 'rysys', 'U1', 2.95, 1.16, 'A7', 'Internetas ir TV antena už televizoriaus', { sk: 2 }), E('B', 'uosviene', 'U-R4', 'lizdas', 'U1', 2.32, 0.42, 'A6', 'Komodoje: priedėlis, lempa', { sk: 2 }), E('B', 'uosviene', 'U-R5', 'lizdas', 'U3', 2.95, 0.95, 'A6', 'Virš komodos: plaukų džiovintuvas, siurblys', { sk: 2 }),
+    E('B', 'uosviene', 'U-L2', 'led', 'U1', 2.73, 2.03, 'A1', 'LED virš televizoriaus, 1,26 m', { il: 1.26 }), { id: 'U-L5', v: 'B', k: 'uosviene', tipas: 'led', x: 4.17, y: 1.4, h: 0.1, il: 1.8, gyl: 1, gr: 'A1', pav: 'Naktinė šviesa po lova su judesio jutikliu' });
+  { const eil = B.elektra.map((e) => e.id).filter((x, i, a) => a.indexOf(x) === i); B.elektra.sort((a, b) => eil.indexOf(a.id) - eil.indexOf(b.id)); }
+
+  /* ——— VARIANTAI. Kiekvienas kambarys renkasi savo raidę; įrašai be „v“ tinka visiems variantams ——— */
+  B.variantai = {
+    virtuve: { A: 'Stalviršis per visą palangę', B: 'Stalas su minkštu suolu', C: 'Palangės baras trims' },
+    koridorius: { A: 'Daugiau spintų', B: 'Platesnis takas' },
+    uosviene: { A: 'Miegojimo kampas ir svetainė', B: 'Lova kaip sofa', C: 'Lova prie kairės sienos' },
+    vonia: { A: 'Dušas ir skalbyklė', B: 'Lieka vonia' }
+  };
+  B.var = { virtuve: 'A', koridorius: 'A', uosviene: 'A', vonia: 'A' };
+  B.visi = { baldai: B.baldai, elektra: B.elektra };
+  B.tinka = (x) => !x.v || x.v.includes(B.var[x.k]);
+  B.parinkti = (o) => { Object.assign(B.var, o); for (const n in B.visi) B[n] = B.visi[n].filter(B.tinka); if (B.zvilgsniaiV) { B.zvilgsniai = {}; for (const k in B.zvilgsniaiV) B.zvilgsniai[k] = B.zvilgsniaiV[k][B.var[k]] || B.zvilgsniaiV[k].A; } };
+  /* rinkinys: visi kambariai su ta pačia raide (jei jos nėra, A). Pagal rinkinius kepama šviesa. */
+  B.rinkinys = (r) => { const o = {}; for (const k in B.variantai) o[k] = B.variantai[k][r] ? r : 'A'; return o; };
+  B.parinkti({});
 
   /* ——— Pagalbinės geometrijos funkcijos ——— */
   B.sienosRemas = function (id) {

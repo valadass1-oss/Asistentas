@@ -4,11 +4,12 @@
   const B = (g.BUTAS = g.BUTAS || {});
 
   function Statyba() {
-    this.grupes = new Map(); this.lapai = []; this.vl = 0; this.judantys = []; this.sviesos = []; this.kontekstas = { k: 'koridorius', baldas: '', virs: false };
-    this.sek = 7; this.veidrodziai = [];
+    this.grupes = new Map(); this.lapai = {}; this.vl = {}; this.judantys = []; this.sviesos = []; this.kontekstas = { k: 'koridorius', baldas: '', virs: false };
+    this.sek = {}; /* lapai, viršūnės ir atsitiktiniai skaičiai skaičiuojami kiekvienam kambariui atskirai, todėl vieno kambario variantas nekeičia kito šviesos */
   }
   const S = Statyba.prototype;
-  S.ats = function () { this.sek = (this.sek * 16807) % 2147483647; return this.sek / 2147483647; };
+  S.kb = function () { const k = this.kontekstas.k; return k === 'bendra' ? 'koridorius' : k; };
+  S.ats = function () { const k = this.kb(); this.sek[k] = ((this.sek[k] || 7) * 16807) % 2147483647; return this.sek[k] / 2147483647; };
   S.kam = function (k, baldas, o) { this.kontekstas = Object.assign({ k, baldas: baldas || '', virs: false }, o || {}); return this; };
   S.grupe = function (mat, o) {
     const c = this.kontekstas, vid = !!(o.vidus), mov = o.mov || '', virs = !!(o.virs || c.virs);
@@ -17,16 +18,20 @@
     if (!G) this.grupes.set(key, (G = { key, k: c.k, mat, mov, vidus: vid, virs, vl: !!o.vl, baldas: c.baldas, pos: [], nor: [], uv: [], lap: [], st: [], idx: [], vlN: [] }));
     return G;
   };
-  S.lapas = function (w, h, o) { this.lapai.push({ w: Math.max(w, 0.01), h: Math.max(h, 0.01), v: o && o.vidus ? 1 : 0, t: (o && o.tankis) || 1 }); return this.lapai.length - 1; };
+  S.lapas = function (w, h, o) { const k = this.kb(), L = this.lapai[k] || (this.lapai[k] = []); L.push({ w: Math.max(w, 0.01), h: Math.max(h, 0.01), v: o && o.vidus ? 1 : 0, t: (o && o.tankis) || 1 }); return L.length - 1; };
   S.virs = function (G, p, n, uv, lap, s, t) {
     const i = G.pos.length / 3; G.pos.push(p[0], p[1], p[2]); G.nor.push(n[0], n[1], n[2]); G.uv.push(uv[0], uv[1]);
-    if (G.vl) G.vlN.push(this.vl++); else { G.lap.push(lap); G.st.push(s, t); } return i;
+    if (G.vl) { const k = this.kb(); G.vlN.push((this.vl[k] = (this.vl[k] || 0) + 1) - 1); } else { G.lap.push(lap); G.st.push(s, t); } return i;
   };
 
   /* Vietinė sistema: l = [išilgai sienos, aukštis, nuo sienos] */
   function Remas(p, u, n) { this.p = p; this.u = u; this.n = n; }
   Remas.prototype.t = function (l) { return [this.p[0] + this.u[0] * l[0] + this.n[0] * l[2], l[1], this.p[1] + this.u[1] * l[0] + this.n[1] * l[2]]; };
   Remas.prototype.v = function (l) { return [this.u[0] * l[0] + this.n[0] * l[2], l[1], this.u[1] * l[0] + this.n[1] * l[2]]; };
+  /* veidrodinė sistema: tas pats baldas, apverstas kairė–dešinė. z = 1 įprasta, -1 veidrodinė */
+  Remas.prototype.z = function () { return this.u[0] * this.n[1] - this.u[1] * this.n[0] > 0 ? 1 : -1; };
+  Remas.prototype.pastumtas = function (s) { return new Remas([this.p[0] + this.u[0] * s, this.p[1] + this.u[1] * s], this.u, this.n); };
+  Remas.prototype.veidrodis = function (c) { return new Remas([this.p[0] + this.u[0] * c, this.p[1] + this.u[1] * c], this.u.map((x) => -x), this.n); };
   Remas.prototype.plan = function (s, d) { const q = this.t([s, 0, d]); return [q[0], q[2]]; };
   B.siena = (id) => { const r = B.sienosRemas(id); return new Remas(r.p, r.u, r.n); };
   /* Plano sistema: s = x, d = y (rankinumas išlaikomas: h aukštyn, d gilyn) */
@@ -123,7 +128,7 @@
   };
   /* Vamzdelis per taškus */
   S.vamzdis = function (fr, taskai, r, mat, o) {
-    o = Object.assign({ vl: true }, o); /* ilgos atkarpos skaidomos, kad šviesa keistųsi palei vamzdį */ taskai = taskai.reduce((a, p, i) => { if (i) { const q = taskai[i - 1], l = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), k = Math.min(16, Math.floor(l / 0.16)); for (let j = 1; j <= k; j++) a.push(q.map((x, z) => x + ((p[z] - x) * j) / (k + 1))); } a.push(p); return a; }, []); const G = this.grupe(mat, o), m = o.n || 8, Q = taskai.map((p) => fr.t(p)), id = []; const nr = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); }, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; let up = null, il = 0;
+    o = Object.assign({ vl: true }, o); /* ilgos atkarpos skaidomos, kad šviesa keistųsi palei vamzdį */ /* skaičius neturi priklausyti nuo lubų aukščio, kitaip nesutaptų iškepta šviesa */ const baz = (h) => (h > B.LUBOS - 0.12 ? h + 2.5 - B.LUBOS : h); taskai = taskai.reduce((a, p, i) => { if (i) { const q = taskai[i - 1], l = Math.hypot(p[0] - q[0], baz(p[1]) - baz(q[1]), p[2] - q[2]), k = Math.min(16, Math.floor(l / 0.16)); for (let j = 1; j <= k; j++) a.push(q.map((x, z) => x + ((p[z] - x) * j) / (k + 1))); } a.push(p); return a; }, []); const G = this.grupe(mat, o), m = o.n || 8, Q = taskai.map((p) => fr.t(p)), id = []; const nr = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); }, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; let up = null, il = 0;
     Q.forEach((p, i) => { const t = nr(Q[Math.min(Q.length - 1, i + 1)].map((x, k) => x - Q[Math.max(0, i - 1)][k])); let a = up || (Math.abs(t[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]); const b = nr(kr(t, a)); a = nr(kr(b, t)); up = a; if (i) il += Math.hypot(...p.map((x, k) => x - Q[i - 1][k])); const e = []; for (let j = 0; j <= m; j++) { const w = (j / m) * 6.28319, n = a.map((x, k) => x * Math.cos(w) + b[k] * Math.sin(w)); e.push(this.virs(G, p.map((x, k) => x + n[k] * r), n, [w * r, il])); } id.push(e); });
     for (let i = 0; i < id.length - 1; i++) for (let j = 0; j < m; j++) { const N = [0, 1, 2].map((q) => G.nor[id[i][j] * 3 + q]); this.quad(G, [id[i][j], id[i][j + 1], id[i + 1][j + 1], id[i + 1][j]], N); }
     for (const [e, z] of [[id[0], -1], [id[id.length - 1], 1]]) { const a = z < 0 ? Q[0] : Q[Q.length - 1], b = z < 0 ? Q[1] : Q[Q.length - 2]; const N = nr(a.map((x, k) => x - b[k])); const c = this.virs(G, a, N, [0, 0]); const kv = e.map((i) => this.virs(G, [0, 1, 2].map((q) => G.pos[i * 3 + q]), N, [0, 0])); for (let j = 0; j < m; j++) this.quad(G, [c, kv[j], kv[j + 1]], N); }
@@ -153,11 +158,11 @@
   /* Judančios dalys */
   S.sukti = function (fr, id, o) { /* o: s,d – vyrio vieta; sk plotis; kryptis +1 (varčia tęsiasi s didėjimo kryptimi) arba -1; h0,h1 */
     const v = fr.plan(o.s, o.d), a0 = (Math.atan2(fr.u[1] * o.kryptis, fr.u[0] * o.kryptis) * 180) / Math.PI, k = o.kampas || 95; /* atsidaro link +n */
-    const sg = o.kryptis > 0 ? 1 : -1; this.judantys.push({ id, baldas: this.kontekstas.baldas, k: this.kontekstas.k, tipas: 'varcia', vyris: v, sk: o.sk, nuo: a0, iki: a0 + sg * k, h0: o.h0, h1: o.h1, asis: 'y', pivot: [v[0], 0, v[1]], kampas: -sg * k, patikrai: o.patikrai !== false, pav: o.pav || 'Durelės' });
+    const sg = (o.kryptis > 0 ? 1 : -1) * fr.z(); this.judantys.push({ id, baldas: this.kontekstas.baldas, k: this.kontekstas.k, tipas: 'varcia', vyris: v, sk: o.sk, nuo: a0, iki: a0 + sg * k, h0: o.h0, h1: o.h1, asis: 'y', pivot: [v[0], 0, v[1]], kampas: -sg * k, patikrai: o.patikrai !== false, pav: o.pav || 'Durelės' });
     return id;
   };
   S.stumti = function (fr, id, o) { const P = [fr.plan(o.s0, o.d), fr.plan(o.s1, o.d)]; this.judantys.push({ id, baldas: this.kontekstas.baldas, k: this.kontekstas.k, tipas: 'stalcius', poly: [P[0], P[1], P[1], P[0]], kryptis: o.kr || fr.n, eiga: o.eiga, h0: o.h0, h1: o.h1, patikrai: o.patikrai !== false, pav: o.pav || 'Stalčius' }); return id; };
-  S.versti = function (fr, id, o) { /* horizontalus vyris: kampas laipsniais aplink u ašį */ const p = fr.t([o.s, o.h, o.d]); this.judantys.push({ id, baldas: this.kontekstas.baldas, k: this.kontekstas.k, tipas: 'versti', pivot: p, asisV: [fr.u[0], 0, fr.u[1]], kampas: o.kampas, patikrai: false, pav: o.pav || 'Durelės' }); return id; };
+  S.versti = function (fr, id, o) { /* horizontalus vyris: kampas laipsniais aplink u ašį */ const p = fr.t([o.s, o.h, o.d]); this.judantys.push({ id, baldas: this.kontekstas.baldas, k: this.kontekstas.k, tipas: 'versti', pivot: p, asisV: [fr.u[0] * fr.z(), 0, fr.u[1] * fr.z()], kampas: o.kampas, patikrai: false, pav: o.pav || 'Durelės' }); return id; };
 
   /* Šviesos šaltiniai skaičiavimui. gr: 0 diena, 1 lubos, 2 LED, 3 jauki */
   S.sviesa = function (o) { this.sviesos.push(Object.assign({ k: this.kontekstas.k }, o)); };
