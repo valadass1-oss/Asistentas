@@ -27,7 +27,7 @@ Atidaryk aplanką per bet kokį vietinį serverį, pvz. `python3 -m http.server`
 
 **Naujas variantas.** Įrašyk raidę į `B.variantai`, baldams, elektrai ir praėjimams nurodyk `v` (pvz. `'AC'`; be `v` galioja visiems), aprašyk `B.sprendimaiV` ir `B.zvilgsniaiV`, nupiešk geometriją ir iškepk.
 
-Salonas turi šešis variantus (`A`–`F`), miegamasis 2 keturis (`A`–`D`). Kelių variantų baldus galima žymėti kartu, pvz. `v: 'DE'`.
+Salonas turi septynis variantus (`A`–`G`), miegamasis 2 keturis (`A`–`D`). Kelių variantų baldus galima žymėti kartu, pvz. `v: 'DE'`.
 
 Kiekvieno kambario pasirinktas variantas saugomas atskirai: naršyklėje (`localStorage`, raktas `butas-variantai`) ir artefakto `db` saugykloje (`data/users/<id>/butas/variantai`), kad liktų ir kitame įrenginyje.
 

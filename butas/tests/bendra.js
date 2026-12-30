@@ -4,5 +4,5 @@ for (const f of ['duomenys', 'tekstai', 'patikra', 'kambariai-salonas', 'kambari
 const B = globalThis.BUTAS, G = B._geo, cm = (v) => Math.round(v * 100);
 const plotas = (P) => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 
-const RINK = ['A', 'B', 'C', 'D', 'E', 'F'], visuose = (f) => { for (const r of RINK) { B.parinkti(B.rinkinys(r)); f(r); } B.parinkti(B.rinkinys('A')); };
+const RINK = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], visuose = (f) => { for (const r of RINK) { B.parinkti(B.rinkinys(r)); f(r); } B.parinkti(B.rinkinys('A')); };
 module.exports = { B, G, cm, plotas, RINK, visuose };

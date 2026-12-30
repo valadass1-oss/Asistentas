@@ -80,5 +80,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--azuolas);background:
 #kambariai .nr{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:4px;border-radius:9px;background:rgba(243,238,226,.14);color:var(--tekstas);font-size:11.5px;font-style:normal;font-weight:600;vertical-align:1px}#kambariai [aria-current=true] .nr{background:var(--azuolas);color:#20261E}
 .rinkinys{display:grid;margin:10px 0 0}.rinkinys>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--linija)}.rinkinys b{font-weight:600}.rinkinys>div>span{grid-column:1/-1;color:var(--blankus);font-size:14px}.rinkinys button{background:var(--kelta)}.rinkinys button[aria-pressed=true]{background:var(--azuolas);color:#20261E}
 @media (max-width:385px){#variantai{padding-left:9px;font-size:13.5px}#variantai .variantai{margin-left:4px}#variantai .variantai button{min-width:42px}}
-/* šeši variantai vienoje eilutėje siaurame telefone */
-@media (max-width:430px){#variantai .variantai button:first-child:nth-last-child(n+6),#variantai .variantai button:first-child:nth-last-child(n+6)~button{min-width:38px}}
+/* šeši ir daugiau variantų vienoje eilutėje siaurame telefone */
+#variantai i{font-style:normal}
+@media (max-width:430px){#variantai .variantai button:first-child:nth-last-child(n+6),#variantai .variantai button:first-child:nth-last-child(n+6)~button{min-width:38px}#variantai:has(.variantai button:nth-child(7)) i{display:none}#variantai:has(.variantai button:nth-child(7)) span::first-letter{text-transform:uppercase}#variantai:has(.variantai button:nth-child(7)) span{display:inline-block}}
