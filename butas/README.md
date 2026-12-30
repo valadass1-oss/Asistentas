@@ -1,6 +1,6 @@
 # Buto 3D maketas
 
-Keturių kambarių (virtuvė, koridorius, miegamasis 1, vonios kambarys) maketas su realiais matmenimis ir keliais kiekvieno kambario variantais. Atskiras puslapis, nesusijęs su šios saugyklos asistento programa.
+Viso buto (salonas, virtuvė, koridorius, miegamasis 1, miegamasis 2, vonios kambarys) maketas su realiais matmenimis ir keliais kiekvieno kambario variantais. Atskiras puslapis, nesusijęs su šios saugyklos asistento programa.
 
 ## Peržiūra
 
@@ -27,13 +27,14 @@ Atidaryk aplanką per bet kokį vietinį serverį, pvz. `python3 -m http.server`
 
 **Naujas variantas.** Įrašyk raidę į `B.variantai`, baldams, elektrai ir praėjimams nurodyk `v` (pvz. `'AC'`; be `v` galioja visiems), aprašyk `B.sprendimaiV` ir `B.zvilgsniaiV`, nupiešk geometriją ir iškepk.
 
-**Naujas kambarys** (numatyti 3,08 × 5,62 ir 2,46 × 5,62 m). Pridėk kambarį, jo sienas ir angas `duomenys.js`, baldų funkciją atskirame `js/baldai-*.js` faile, įtrauk jį į `KAMB` sąrašus ir iškepk šviesą.
+**Naujas kambarys.** Visi kambario duomenys viename faile, kaip `js/kambariai-salonas.js` (sienos, angos, baldai, elektra, takai, tekstai, žvilgsniai), baldai atskirame `js/baldai-*.js` faile, bendri baldai `js/baldai-bendri.js`. Įtrauk kambarį į `KAMB` sąrašus (`vaizdas.js`, `sasaja.js`) ir iškepk šviesą. Rakte `svetaine` yra salonas, `uosviene` yra miegamasis 1, `miegamasis` yra miegamasis 2.
 
 ## Šviesos kepimas
 
 ```sh
 bash irankiai/kepti.sh /tmp/kep 2048 6 1 86 "A B C"    # juodraštis
 bash irankiai/kepti.sh /tmp/kep 2048 48 3 90 "A B C"   # galutinė kokybė
+bash irankiai/kepti.sh /tmp/kep 2048 48 3 90 "A B C" svetaine,miegamasis 72   # tik keli kambariai, 72 taškai metrui
 ```
 
 Reikia Node, g++ su OpenMP ir Python su Pillow bei NumPy. Vienu metu leisk tik vieną kepimą.

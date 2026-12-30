@@ -1,7 +1,7 @@
-/* Paruošia sceną šviesos skaičiavimui: node eksportas.js <scena.bin> <atlaso dydis> <rinkinys A|B|C>. Šalia įrašo <scena.bin>.json: kiekvieno kambario juostą atlase. */
+/* Paruošia sceną šviesos skaičiavimui: node eksportas.js <scena.bin> <atlaso dydis> <rinkinys A|B|C> [kambariai per kablelį]. Nurodyti kambariai skaičiuojami visu tankiu, kiti retai, tik kad jų šviesa atsispindėtų. Šalia įrašo <scena.bin>.json: kiekvieno kambario juostą atlase. */
 const fs = require('fs'), path = require('path'), J = path.join(__dirname, '../js/');
-for (const f of ['duomenys', 'tekstai', 'patikra', 'statyba', 'medziagos', 'tekst', 'modeliai', 'baldai-koridorius', 'baldai-uosviene', 'baldai']) require(J + f + '.js');
-const B = globalThis.BUTAS, RK = process.argv[4] || 'A'; B.parinkti(B.rinkinys(RK)); const S = B.pastatyti(), A = +(process.argv[3] || 2048), KB = Object.keys(B.variantai);
+for (const f of ['duomenys', 'tekstai', 'patikra', 'kambariai-salonas', 'kambariai-miegamasis2', 'statyba', 'medziagos', 'tekst', 'modeliai', 'baldai-koridorius', 'baldai-uosviene', 'baldai-bendri', 'baldai-salonas', 'baldai-miegamasis2', 'baldai']) require(J + f + '.js');
+const B = globalThis.BUTAS, RK = process.argv[4] || 'A'; B.parinkti(B.rinkinys(RK)); const S = B.pastatyti(), A = +(process.argv[3] || 2048), KB = Object.keys(B.variantai), TIK = process.argv[5] ? process.argv[5].split(',') : KB, DAUG = +(process.argv[6] || 200);
 /* lentyninis pakavimas; tankis parenkamas toks, kad viskas tilptų */
 function juosta(lapai, tank, y0) {
   const R = lapai.map((l) => { const k = tank * l.t; let w = Math.max(2, Math.min(A - 4, Math.round(l.w * k))), h = Math.max(2, Math.min(A - 4, Math.round(l.h * k))); return { w, h, r: h > w }; });
@@ -10,11 +10,11 @@ function juosta(lapai, tank, y0) {
   return { R, y0, h: y };
 }
 /* kiekvienas kambarys gauna savo juostą per visą atlaso plotį, tankis visiems vienodas */
-function pakuoti(tank) { let y = 0; const J = {}; for (const k of KB) { const q = juosta(S.lapai[k], tank, y); if (!q) return null; q.h = Math.ceil(q.h / 4) * 4; y += q.h; if (y > A) return null; J[k] = q; } return J; }
-let lo = 10, hi = 200, R = null; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2, r = pakuoti(m); if (r) { lo = m; R = r; } else hi = m; }
+function pakuoti(tank) { let y = 0; const J = {}; for (const k of KB) { const q = juosta(S.lapai[k], TIK.includes(k) ? tank : tank * 0.12, y); if (!q) return null; q.h = Math.ceil(q.h / 4) * 4; y += q.h; if (y > A) return null; J[k] = q; } return J; }
+let lo = 10, hi = DAUG, R = null; for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2, r = pakuoti(m); if (r) { lo = m; R = r; } else hi = m; }
 console.log(RK, 'tankis', lo.toFixed(1), 'taškų/m;', KB.map((k) => k + ' ' + R[k].h).join(', '));
 const VN = {}; let vlV = 0; for (const k of KB) { VN[k] = vlV; vlV += S.vl[k]; }
-const AP = { rinkinys: RK, A, kambariai: {} }; for (const k of KB) { const L = new Uint16Array(R[k].R.length * 5); R[k].R.forEach((q, i) => L.set([q.x, q.y - R[k].y0, q.w, q.h, q.r ? 1 : 0], i * 5)); AP.kambariai[k] = { v: B.var[k], y0: R[k].y0, h: R[k].h, vl0: VN[k], vl: S.vl[k], vietos: Buffer.from(L.buffer).toString('base64') }; }
+const AP = { rinkinys: RK, A, rasyti: TIK, kambariai: {} }; for (const k of KB) { const L = new Uint16Array(R[k].R.length * 5); R[k].R.forEach((q, i) => L.set([q.x, q.y - R[k].y0, q.w, q.h, q.r ? 1 : 0], i * 5)); AP.kambariai[k] = { v: B.var[k], y0: R[k].y0, h: R[k].h, vl0: VN[k], vl: S.vl[k], vietos: Buffer.from(L.buffer).toString('base64') }; }
 fs.writeFileSync(process.argv[2] + '.json', JSON.stringify(AP));
 const lin = (h) => [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
 const mats = Object.keys(B.medziagos), alb = mats.map((m) => { const q = B.medziagos[m], c = q.c ? lin(q.c) : [1, 1, 1], t = q.t ? B.tekstVid[q.t] : [1, 1, 1]; if (q.veid) return [0.55, 0.53, 0.5]; if (q.me) return c.map((x) => x * 0.6); if (q.sv) return [0.7, 0.7, 0.7]; return c.map((x, i) => Math.min(0.88, x * t[i] * (q.sv2 || 1))); });

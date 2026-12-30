@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Buto 3D maketas</title>
-<meta name="claude:search" content="Interaktyvus 3D buto maketas: virtuvė, koridorius, miegamasis 1, vonia, baldų matmenys, praėjimai, elektros taškai">
+<meta name="claude:search" content="Interaktyvus 3D buto maketas: virtuvė, salonas, koridorius, du miegamieji, vonia, baldų matmenys, praėjimai, elektros taškai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
@@ -14,7 +14,7 @@
   <main id="scena">
     <canvas id="drobe" tabindex="0" aria-label="3D buto vaizdas. Tempk, kad apsidairytum, bakstelėk baldą, kad pamatytum matmenis."></canvas>
     <div id="zymos" aria-live="off"></div>
-    <div id="pradzia"><div><h1>Buto maketas</h1><p>Virtuvė, koridorius, miegamasis 1 ir vonia tikrais matmenimis.</p><div class="eiga" role="progressbar" aria-label="Kraunama" aria-valuemin="0" aria-valuemax="100"><i id="eiga"></i></div><p id="eigaT">Kraunami baldai</p></div></div>
+    <div id="pradzia"><div><h1>Buto maketas</h1><p>Visas butas tikrais matmenimis, po kelis kiekvieno kambario variantus.</p><div class="eiga" role="progressbar" aria-label="Kraunama" aria-valuemin="0" aria-valuemax="100"><i id="eiga"></i></div><p id="eigaT">Kraunami baldai</p></div></div>
     <nav id="kambariai" aria-label="Kambariai"></nav>
     <div id="vaizdai" role="group" aria-label="Žiūrėjimo vieta"></div>
     <div id="variantai" hidden></div>
@@ -34,10 +34,15 @@
 <script src="js/duomenys.js"></script>
 <script src="js/tekstai.js"></script>
 <script src="js/patikra.js"></script>
+<script src="js/kambariai-salonas.js"></script>
+<script src="js/kambariai-miegamasis2.js"></script>
 <script src="js/statyba.js"></script>
 <script src="js/medziagos.js"></script>
 <script src="js/baldai-koridorius.js"></script>
 <script src="js/baldai-uosviene.js"></script>
+<script src="js/baldai-bendri.js"></script>
+<script src="js/baldai-salonas.js"></script>
+<script src="js/baldai-miegamasis2.js"></script>
 <script src="js/baldai.js"></script>
 <script src="js/vaizdas.js"></script>
 <script src="js/sasaja.js"></script>

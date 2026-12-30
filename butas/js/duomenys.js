@@ -8,8 +8,7 @@
   /* Lubų aukštis: pakeisk šį skaičių arba stumk šliaužiklį makete. Baldai iki lubų prisitaiko patys. */
   B.LUBOS = 2.5;
 
-  /* KAMBARIAI. Kad pridėtum svetainę ar miegamąjį: paruosta:true, tada surašyk jo sienas,
-     baldus ir elektrą žemiau taip pat, kaip kitiems. Koordinatės jau suderintos su planu. */
+  /* KAMBARIAI. Salono ir miegamojo 2 sienos, baldai ir elektra surašyti kambariai-salonas.js ir kambariai-miegamasis2.js. */
   B.kambariai = {
     koridorius: { pav: 'Koridorius', nr: '59-1', plotas: 6.36, paruosta: true,
       grindys: [[1.59, 2.58], [2.47, 2.58], [2.47, 4.42], [5.12, 4.42], [5.12, 5.62], [1.59, 5.62]],
@@ -22,9 +21,9 @@
       centras: [3.88, 2.16], matai: '2,48 × 4,33' },
     vonia: { pav: 'Vonios kambarys', nr: '59-2', plotas: 2.86, paruosta: true,
       grindys: [[0, 2.5], [1.52, 2.5], [1.52, 4.38], [0, 4.38]], centras: [0.95, 3.5], matai: '1,52 × 1,88' },
-    svetaine: { pav: 'Svetainė', nr: '59-5', plotas: 17.31, paruosta: false,
+    svetaine: { pav: 'Salonas', nr: '59-5', plotas: 17.31, paruosta: true,
       grindys: [[5.26, 0], [8.34, 0], [8.34, 5.62], [5.26, 5.62]], centras: [6.8, 2.81], matai: '3,08 × 5,62' },
-    miegamasis: { pav: 'Miegamasis 2', nr: '59-6', plotas: 13.83, paruosta: false,
+    miegamasis: { pav: 'Miegamasis 2', nr: '59-6', plotas: 13.83, paruosta: true,
       grindys: [[8.49, 0], [10.95, 0], [10.95, 5.62], [8.49, 5.62]], centras: [9.72, 2.81], matai: '2,46 × 5,62' }
   };
 
@@ -49,7 +48,7 @@
     K3: { k: 'koridorius', pav: 'Virtuvės durų siena', p: [1.59, 2.58], q: [2.47, 2.58] },
     K4: { k: 'koridorius', pav: 'Nuotraukų siena', p: [2.47, 2.58], q: [2.47, 4.42] },
     K5: { k: 'koridorius', pav: 'Spintų siena', p: [2.47, 4.42], q: [5.12, 4.42] },
-    K6: { k: 'koridorius', pav: 'Svetainės durų siena', p: [5.12, 4.42], q: [5.12, 5.62] }
+    K6: { k: 'koridorius', pav: 'Salono durų siena', p: [5.12, 4.42], q: [5.12, 5.62] }
   };
 
   /* ANGOS. s0–s1 išilgai sienos, h0–h1 aukštis. Išmatuota iš plano ir nuotraukų, ±5 cm. */
@@ -60,7 +59,7 @@
     { id: 'd-uosviene', pav: 'Kambario durys', siena: 'U4', pora: 'K5', storis: 0.09, tipas: 'durys', s0: 1.61, s1: 2.43, h0: 0, h1: 2.05 },
     { id: 'd-vonia', pav: 'Vonios durys', siena: 'K2', pora: 'N3', storis: 0.07, tipas: 'durys', s0: 1.29, s1: 1.93, h0: 0, h1: 2.05 },
     { id: 'd-lauko', pav: 'Lauko durys', siena: 'K1', storis: 0.2, tipas: 'durys', s0: 2.66, s1: 3.48, h0: 0, h1: 2.05 },
-    { id: 'd-svetaine', pav: 'Svetainės durys', siena: 'K6', storis: 0.14, tipas: 'durys', s0: 0.21, s1: 1.08, h0: 0, h1: 2.05 },
+    { id: 'd-svetaine', pav: 'Salono durys', siena: 'K6', pora: 'S1', storis: 0.14, tipas: 'durys', s0: 0.21, s1: 1.08, h0: 0, h1: 2.05 },
     { id: 'nisa', siena: 'K2', tipas: 'nisa', s0: 0.14, s1: 1.15, h0: 0, h1: 'H' }
   ];
 
@@ -86,7 +85,7 @@
   B.inzinerija.push(
     { id: 'n-stovai', k: 'vonia', pav: 'Vandens ir nuotekų stovai, skaitikliai', siena: 'N1', s: 0.13, h: 1.3, ico: 'W', tikslu: false, t: 'Lieka savo kampe už durelių per visą aukštį, skaitikliai pasiekiami.' },
     { id: 'n-vent', k: 'vonia', pav: 'Ventiliacijos anga', siena: 'N2', s: 0.75, h: 2.2, ico: 'V', tikslu: false, t: 'Esamo ventiliatoriaus vieta. Naujas tylus ventiliatorius su drėgmės jutikliu toje pačioje angoje.' },
-    { id: 'n-gyvatukas', k: 'vonia', pav: 'Gyvatuko pajungimas', siena: 'N4', s: 0.75, h: 1.2, ico: 'G', tikslu: false, t: 'Esama šildymo vieta. Atstumą tarp išvadų išmatuok prieš pirkdamas.' },
+    { id: 'n-gyvatukas', k: 'vonia', pav: 'Gyvatuko pajungimas', siena: 'N4', s: 0.75, h: 1.2, ico: 'G', tikslu: false, t: 'Esama šildymo vieta. Atstumą tarp išvadų išmatuok prieš perkant.' },
     { id: 'n-vanduo', k: 'vonia', pav: 'Dušo maišytuvas ir nuotekos', siena: 'N1', s: 1.42, h: 1.1, ico: 'W', tikslu: false, t: 'Ta pati siena, kur dabar vonios maišytuvas ir sifonas.' }
   );
 
@@ -130,7 +129,7 @@
       t: [{ siena: 'V3', s0: 0.15, s1: 1.1, h0: 1.1, h1: 1.75, d0: 0, d1: 0.02 }], plokscias: 1,
       info: 'Kelionių magnetukai nuo šaldytuvo persikelia į apšviestą paveikslą virš suolo.' },
     { id: 'v-radiatorius', k: 'virtuve', pav: 'Radiatorius (esamas)', esamas: 1,
-      t: [{ siena: 'V2', s0: 0.75, s1: 1.85, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukose jį dengia užuolaida ir stalas. Išmatuok prieš užsakydamas suolą.' },
+      t: [{ siena: 'V2', s0: 0.75, s1: 1.85, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukose jį dengia užuolaida ir stalas. Išmatuok prieš užsakant suolą.' },
 
     /* ——— KORIDORIUS ——— */
     { id: 'k-nisa', k: 'koridorius', pav: 'Įmontuota paltų spinta', pirkti: 'Esama niša 101 × 50 cm: naujos durys, 2 lygiai iki lubų',
@@ -141,7 +140,7 @@
       info: 'Dabartinė spinta gilesnė ir žemesnė. Ši tik 40 cm gylio, todėl lieka 80 cm praėjimas. Ąžuolo niša raktams ir telefonui, viduje lizdas siurbliui.' },
     { id: 'k-batai', k: 'koridorius', pav: 'Batų spinta iki lubų', pirkti: 'Korpusas 48 × 20 cm, 4 atlenkiami skyriai, apie 12 porų',
       t: [{ siena: 'K5', s0: 2.13, s1: 2.61, h0: 0, h1: 'H', d0: 0, d1: 0.2 }],
-      info: 'Tik 20 cm gylio, todėl svetainės durų anga lieka visa laisva. Suapvalintas perėjimas veda ranką į kambarį.' },
+      info: 'Tik 20 cm gylio, todėl salono durų anga lieka visa laisva. Suapvalintas perėjimas veda ranką į kambarį.' },
     { id: 'k-antresole', k: 'koridorius', pav: 'Antresolė ir ąžuolo vartai', pirkti: 'Dėžė 184 × 88 × 40 cm, dvipusės durelės', virs: true,
       t: [{ plan: [1.59, 2.58, 2.47, 4.42], h0: 2.1, h1: 'H' }],
       info: 'Esamos antresolės vietoje. Pasiekiama iš koridoriaus ir iš virtuvės. Apačia aptaisyta ąžuolu su šviesos linija. Talpa apie 0,6 m³.' },
@@ -196,7 +195,7 @@
     { id: 'u-lentyna', v: 'C', k: 'uosviene', pav: 'Lentynėlė palei lovą', pirkti: 'Ąžuolas 190 × 12 cm', plokscias: 1,
       t: [{ siena: 'U1', s0: 1.52, s1: 3.42, h0: 1.02, h1: 1.05, d0: 0, d1: 0.12 }], info: 'Naktinio staliuko vietoje: knyga, stiklinė, nuotraukos.' },
     { id: 'u-radiatorius', k: 'uosviene', pav: 'Radiatorius (esamas)', esamas: 1,
-      t: [{ siena: 'U2', s0: 0.66, s1: 1.86, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukoje uždengtas. Išmatuok prieš užsakydamas.' }
+      t: [{ siena: 'U2', s0: 0.66, s1: 1.86, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukoje uždengtas. Išmatuok prieš užsakant.' }
   ];
 
   /* Papildomi variantų baldai (v – kuriuose variantuose naudojami) */
@@ -260,7 +259,7 @@
     { id: 'K-S1', k: 'koridorius', tipas: 'skydelis', siena: 'K1', s: 2.36, h: 2.05, gr: 'A6', pav: 'Skydelis 24 modulių ir srovės nuotėkio relės' },
     { id: 'K-T1', k: 'koridorius', tipas: 'rysys', siena: 'K1', s: 2.5, h: 1.45, gr: 'A7', pav: 'Telefonspynė' },
     { id: 'K-J1', k: 'koridorius', tipas: 'jungiklis', siena: 'K1', s: 2.5, h: 1.05, sk: 2, gr: 'A1', pav: 'Prie lauko durų: šviesos linija · niša ir veidrodis' },
-    { id: 'K-J2', k: 'koridorius', tipas: 'jungiklis', siena: 'K1', s: 0.2, h: 1.05, sk: 2, gr: 'A1', pav: 'Prie svetainės durų, perjungiklis su K-J1' },
+    { id: 'K-J2', k: 'koridorius', tipas: 'jungiklis', siena: 'K1', s: 0.2, h: 1.05, sk: 2, gr: 'A1', pav: 'Prie salono durų, perjungiklis su K-J1' },
     { id: 'K-J3', k: 'koridorius', tipas: 'jungiklis', siena: 'K4', s: 0.82, h: 1.05, sk: 1, gr: 'A1', pav: 'Prie virtuvės durų, kryžminis su K-J1 ir K-J2' },
     { id: 'K-J4', k: 'koridorius', tipas: 'jungiklis', siena: 'K2', s: 1.22, h: 1.05, sk: 1, gr: 'A1', pav: 'Vonia: dvigubas klavišas, lubos · veidrodis (ventiliatorių valdo drėgmė)' },
     { id: 'K-R1', k: 'koridorius', tipas: 'lizdas', siena: 'K1', s: 1.6, h: 0.3, sk: 1, gr: 'A6', pav: 'Siurblys, bendras' },

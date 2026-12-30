@@ -19,7 +19,7 @@
     plyteles: { t: 'plyteles', m: [0.72, 1.08], n: 'plyteles_n', ns: 0.8, r: 0.16, pav: 'Rankų darbo glazūra 6 × 18 cm, grietinėlės' },
     plytelesM: { t: 'plyteles', c: '#C48A70', m: [0.72, 1.08], n: 'plyteles_n', ns: 0.8, r: 0.16, pav: 'Rankų darbo glazūra 6 × 18 cm, molio' },
     stiklas: { c: '#DDE8E2', r: 0.02, skaidru: 0.14, perm: 1, dvip: 1 }, rifliuotas: { c: '#E9EEE6', r: 0.25, skaidru: 0.5, perm: 1, dvip: 1, rif: 1 },
-    veidrodis: { c: '#EDEBE6', r: 0.02, me: 1, veid: 1 }, bronza: { c: '#B99B7C', r: 0.03, me: 1, veid: 1 },
+    veidrodis: { c: '#EDEBE6', r: 0.02, me: 1, veid: 1 }, veidrodis2: { c: '#EDEBE6', r: 0.02, me: 1, veid: 1 }, bronza: { c: '#B99B7C', r: 0.03, me: 1, veid: 1 },
     linas: { t: 'linas', c: '#F1E8DA', m: [0.5, 0.5], n: 'linas_n', ns: 0.8, r: 0.95, sv2: 1.02 }, linasZ: { t: 'linas', c: '#6E7C5F', m: [0.5, 0.5], n: 'linas_n', ns: 0.8, r: 0.95 },
     linasM: { t: 'linas', c: '#B97F64', m: [0.5, 0.5], n: 'linas_n', ns: 0.8, r: 0.95 }, uzuolaida: { t: 'linas', c: '#FBF4E8', m: [0.4, 0.4], r: 1, skaidru: 0.72, perm: 1, dvip: 1, sv2: 1.35 },
     aksomasM: { t: 'vilna', c: '#B57557', m: [0.7, 0.7], n: 'vilna_n', ns: 0.35, r: 0.86 }, aksomasZ: { t: 'vilna', c: '#7F8E6B', m: [0.7, 0.7], n: 'vilna_n', ns: 0.35, r: 0.86 },

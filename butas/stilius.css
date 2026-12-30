@@ -17,6 +17,7 @@ h1,h2,h3{font-family:var(--antr);font-weight:600;line-height:1.15;text-wrap:bala
 #kambariai{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;gap:2px;padding:4px;border-radius:var(--r);background:rgba(32,38,30,.86);overflow-x:auto;scrollbar-width:none;z-index:5;width:fit-content;max-width:calc(100% - 16px)}
 #kambariai::-webkit-scrollbar,#sluoksniai::-webkit-scrollbar,#vaizdai::-webkit-scrollbar,#skirtukai::-webkit-scrollbar{display:none}
 #kambariai button{min-height:44px;padding:0 9.5px;border-radius:10px;white-space:nowrap;font-weight:500;color:var(--blankus)}
+#kambariai{--a:0px;--b:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--b)),transparent)}#kambariai.kaire{--a:34px}#kambariai.desine{--b:34px}
 #kambariai button[aria-current=true]{background:var(--tekstas);color:#20261E;font-weight:600}
 #vaizdai{position:absolute;top:calc(68px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:4;pointer-events:none}
 #vaizdai button{pointer-events:auto;min-height:44px;padding:0 13px;border-radius:22px;background:rgba(32,38,30,.74);white-space:nowrap;font-size:14px}

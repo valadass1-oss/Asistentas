@@ -4,7 +4,7 @@ from PIL import Image
 a = np.fromfile(sys.argv[1], dtype='<f4'); A, nv = np.frombuffer(a[:2].tobytes(), '<i4'); M = json.load(open(sys.argv[2])); K = sys.argv[3]; q = int(sys.argv[4]) if len(sys.argv) > 4 else 84
 L = a[2:2+A*A*12].reshape(A, A, 4, 3); V = a[2+A*A*12:].reshape(nv, 4, 3); os.makedirs(K, exist_ok=True); viso = 0
 for k, m in M['kambariai'].items():
-    if m['v'] != M['rinkinys']: continue  # šio kambario varianto rinkinyje nėra, jis jau iškeptas su A
+    if m['v'] != M['rinkinys'] or k not in M['rasyti']: continue  # šio kambario varianto rinkinyje nėra, jis jau iškeptas su A
     R = []; J = []; vb = np.zeros((m['vl'], 4, 3), np.uint8); S = L[m['y0']:m['y0']+m['h']]; VK = V[m['vl0']:m['vl0']+m['vl']]
     for g in range(4):
         x = S[:, :, g]; t = x.max(2); r = float(np.percentile(t[t > 0], 99.7)) if (t > 0).any() else 1.0; r = max(1e-4, min(r, 14.0)); R.append(round(r, 5))

@@ -41,29 +41,27 @@
     return out;
   }
 
-  /* Plačiausias takas tarp dviejų taškų: didžiausias įmanomas siauriausios vietos plotis */
-  function takas(nuo, iki, kliutys, sienos) {
-    const z = 0.01, X0 = -0.1, Y0 = -0.1, W = Math.ceil(5.5 / z), H = Math.ceil(5.9 / z), d = new Float32Array(W * H).fill(-1);
-    const atst = (i) => { if (d[i] >= 0) return d[i]; const p = [X0 + (i % W) * z, Y0 + ((i / W) | 0) * z]; let m = 9; for (const s of sienos) { m = Math.min(m, ikiAtkarpos(p, s[0], s[1])); if (m < 0.02) break; } for (const k of kliutys) { if (m < 0.02) break; m = Math.min(m, ikiPoly(p, k)); } return (d[i] = m); };
-    const idx = (p) => Math.round((p[0] - X0) / z) + W * Math.round((p[1] - Y0) / z);
-    const S = idx(nuo), T = idx(iki), K = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-    /* trumpiausias kelias langeliais, kuriuose iki kliūties ne mažiau kaip r */
-    const eiti = (r) => {
-      if (atst(S) < r || atst(T) < r) return null;
-      const prev = new Int32Array(W * H).fill(-1); prev[S] = S; let eil = [S];
-      while (eil.length) { const nx2 = []; for (const c of eil) { if (c === T) { const kel = []; for (let q = T; q !== S; q = prev[q]) kel.push(q); return kel.concat(S); }
-        const x = c % W, y = (c / W) | 0; for (const [dx, dy] of K) { const n = (y + dy) * W + x + dx; if (prev[n] < 0 && atst(n) >= r) { prev[n] = c; nx2.push(n); } } } eil = nx2; }
-      return null;
-    };
-    let lo = 0.05, hi = 0.8, kel = eiti(lo); if (!kel) return { plotis: 0, vieta: nuo, kelias: [] };
-    for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2, k = eiti(m); if (k) { lo = m; kel = k; } else hi = m; }
-    let siaur = T; for (const c of kel) if (atst(c) < atst(siaur)) siaur = c;
-    const xy = (i) => [X0 + (i % W) * z, Y0 + ((i / W) | 0) * z];
-    return { plotis: 2 * lo, vieta: xy(siaur), kelias: kel.filter((_, i) => i % 10 === 0).map(xy) };
+  /* Plačiausias takas tarp dviejų taškų: didžiausias įmanomas siauriausios vietos plotis. Atstumų laukas d bendras visiems takams su tomis pačiomis durimis. */
+  function takuLaukas(kliutys, sienos) {
+    const z = 0.01, X0 = -0.1, Y0 = -0.1, W = Math.ceil(11.2 / z), H = Math.ceil(5.9 / z), d = new Float32Array(W * H).fill(-1);
+    const K = kliutys.map((k) => { const x = k.map((p) => p[0]), y = k.map((p) => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y), k]; }).concat(sienos.map((s) => [Math.min(s[0][0], s[1][0]), Math.min(s[0][1], s[1][1]), Math.max(s[0][0], s[1][0]), Math.max(s[0][1], s[1][1]), s, 1]));
+    const atst = (i) => { if (d[i] >= 0) return d[i]; const p = [X0 + (i % W) * z, Y0 + ((i / W) | 0) * z]; let m = 9; for (const q of K) { const dx = Math.max(q[0] - p[0], p[0] - q[2], 0), dy = Math.max(q[1] - p[1], p[1] - q[3], 0); if (dx * dx + dy * dy >= m * m) continue; m = Math.min(m, q[5] ? ikiAtkarpos(p, q[4][0], q[4][1]) : ikiPoly(p, q[4])); if (m < 0.02) break; } return (d[i] = m); };
+    return { z, X0, Y0, W, H, atst };
+  }
+  function takas(nuo, iki, L) {
+    const { z, X0, Y0, W, H, atst } = L, idx = (p) => Math.round((p[0] - X0) / z) + W * Math.round((p[1] - Y0) / z), S = idx(nuo), T = idx(iki), K = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    /* 1. plačiausias kelias: visada tęsiama nuo laisviausio pasiekto langelio */
+    const kr = (i) => Math.min(1600, Math.floor(atst(i) * 2000)), kib = Array.from({ length: 1601 }, () => []), buvo = new Uint8Array(W * H); let g = kr(S), r = -1; kib[g].push(S); buvo[S] = 1;
+    for (; g > 80 && r < 0; g--) while (kib[g].length) { const c = kib[g].pop(); if (c === T) { r = g / 2000; break; } const x = c % W, y = (c / W) | 0; for (const [dx, dy] of K) { const n = (y + dy) * W + x + dx; if (x + dx < 0 || x + dx >= W || n < 0 || n >= W * H || buvo[n]) continue; buvo[n] = 1; kib[Math.min(g, kr(n))].push(n); } }
+    if (r < 0) return { plotis: 0, vieta: nuo };
+    /* 2. trumpiausias kelias tokio pločio */
+    const prev = new Int32Array(W * H).fill(-1); prev[S] = S; let eil = [S], siaur = T;
+    paieska: while (eil.length) { const nx = []; for (const c of eil) { if (c === T) { for (let q = T; q !== S; q = prev[q]) if (atst(q) < atst(siaur)) siaur = q; if (atst(S) < atst(siaur)) siaur = S; break paieska; } const x = c % W, y = (c / W) | 0; for (const [dx, dy] of K) { const n = (y + dy) * W + x + dx; if (n >= 0 && n < W * H && prev[n] < 0 && atst(n) >= r) { prev[n] = c; nx.push(n); } } } eil = nx; }
+    return { plotis: 2 * r, vieta: [X0 + (siaur % W) * z, Y0 + ((siaur / W) | 0) * z] };
   }
 
   B.visi.takai = [
-    { id: 't1', pav: 'Lauko durys → svetainė', nuo: [2.05, 5.05], iki: [4.7, 5.2], min: 0.75 },
+    { id: 't1', pav: 'Lauko durys → salonas', nuo: [2.05, 5.05], iki: [4.7, 5.2], min: 0.75 },
     { id: 't2', pav: 'Lauko durys → virtuvė', nuo: [2.05, 5.05], iki: [2.0, 2.2], min: 0.68 },
     { id: 't3', pav: 'Lauko durys → miegamasis 1', nuo: [2.05, 5.05], iki: [3.2, 3.9], min: 0.7 },
     { id: 't4', pav: 'Virtuvės durys → darbo zona', nuo: [2.0, 2.2], iki: [1.0, 1.05], min: 0.7, k: 'virtuve' },
@@ -93,13 +91,13 @@
     for (const a of B.angos.filter((x) => x.tipas !== 'nisa')) for (const id of [a.siena, a.pora]) {
       if (!id) continue; let p = B.planTaskas(a.siena, a.s0, 0), q = B.planTaskas(a.siena, a.s1, 0);
       if (id === a.pora) { const st = a.storis; p = B.planTaskas(a.siena, a.s0, -st); q = B.planTaskas(a.siena, a.s1, -st); }
-      const n = B.sienosRemas(id).n, gylis = a.tipas === 'durys' ? 0.5 : 0.1, P = [p, q, [q[0] + n[0] * gylis, q[1] + n[1] * gylis], [p[0] + n[0] * gylis, p[1] + n[1] * gylis]];
+      const n = B.sienosRemas(id).n, gylis = a.tipas === 'durys' || a.tipas === 'balkonas' ? 0.5 : 0.1, P = [p, q, [q[0] + n[0] * gylis, q[1] + n[1] * gylis], [p[0] + n[0] * gylis, p[1] + n[1] * gylis]];
       for (const v of T) { if (Math.min(v.h1, a.h1) - Math.max(v.h0, a.h0) <= EPS) continue; const o = persidengimas(P, v.poly); if (o > EPS) R.klaidos.push(`${v.b.pav} užstoja angą ${a.id} (${(o * 100).toFixed(1)} cm)`); }
     }
     /* 4. Kambarių durys atsidaro iki galo ir neatsitrenkia į baldus */
     for (const d of B.durys) {
       R.varciu++;
-      for (let i = 0; i <= 18; i++) { const k = d.nuo + ((d.iki - d.nuo) * i) / 18, P = varcia(d.vyris, d.sk, k, d.id === 'd-virtuve' || d.id === 'd-svetaine' ? 0.001 : 0.001);
+      for (let i = 0; i <= 18; i++) { const k = d.nuo + ((d.iki - d.nuo) * i) / 18, P = varcia(d.vyris, d.sk, k, 0.001);
         for (const v of T) { if (v.h0 > 2.03) continue; const o = persidengimas(P, v.poly); if (o > 0.0009 && (v.b.id !== 'k-antresole')) { R.klaidos.push(`${B.angos.find((a) => a.id === d.id).pav} kliudo: ${v.b.pav} (${Math.round(k)}°)`); break; } } }
     }
     /* 4b. Langų varčios atsidaro į vidų 90° ir nekliudo nei baldų, nei pakabinamų šviestuvų */
@@ -120,8 +118,8 @@
     }
     /* 6. Praėjimai */
     const S = sienuAtkarpos(), kl = T.filter((v) => v.h0 < 1.9 && v.h1 > 0.05 && !(v.b.plokscias && v.h0 > 0.8)).map((v) => v.poly);
-    const varcios = (atv) => B.durys.map((d) => varcia(d.vyris, d.sk, d.pradinis || d.id === atv ? d.iki : d.nuo, d.id === 'd-svetaine' ? -0.04 : 0.04));
-    for (const t of B.takai) { const r = takas(t.nuo, t.iki, kl.concat(varcios(t.atidaryti)), S); r.id = t.id; r.pav = t.pav; r.min = t.min; R.takai.push(r); if (r.plotis < t.min) R.klaidos.push(`Per siaura: ${t.pav} – ${(r.plotis * 100).toFixed(0)} cm`); }
+    const varcios = (atv) => B.durys.map((d) => varcia(d.vyris, d.sk, d.pradinis || d.id === atv ? d.iki : d.nuo, d.id === 'd-svetaine' || d.id === 'd-miegamasis' ? -0.04 : 0.04));
+    const laukai = {}; for (const t of B.takai) { const rk = t.atidaryti || '-', r = takas(t.nuo, t.iki, laukai[rk] || (laukai[rk] = takuLaukas(kl.concat(varcios(t.atidaryti)), S))); r.id = t.id; r.pav = t.pav; r.min = t.min; R.takai.push(r); if (r.plotis < t.min) R.klaidos.push(`Per siaura: ${t.pav} – ${(r.plotis * 100).toFixed(0)} cm`); }
     /* 7. Elektra */
     const duj = B.inzinerija.find((x) => x.id === 'dujos'), dp = B.planTaskas(duj.siena, duj.s, 0), pl = [0.45, 1.8, 0.22];
     for (const e of B.elektra) {
