@@ -44,6 +44,7 @@
   B.visi.elektra.push(
     E('', 'M-J1', 'jungiklis', 'M1', 2.28, 1.05, 'A1', 'Prie durų: lubos · veidrodžiai', { sk: 1 }),
     /* 1 */
+    E('', 'M-R5', 'lizdas', 'M1', 1.0, 0.3, 'A10', 'Laisvas, prie durų ir spintos: lygintuvas, siurblys', { sk: 2 }),
     E('A', 'M-J2', 'jungiklis', 'M3', 2.94, 0.78, 'A1', 'Prie pagalvės, perjungiklis su M-J1', { sk: 1 }), E('A', 'M-R1', 'lizdas', 'M2', 0.22, 0.95, 'A10', 'Virš stalo: kompiuteris, monitorius, telefonas (USB-C)', { sk: 3 }), E('A', 'M-N1', 'rysys', 'M2', 0.22, 1.05, 'A7', 'Internetas darbo vietai', { sk: 1 }),
     E('A', 'M-R2', 'lizdas', 'M3', 1.36, 0.95, 'A10', 'Prie veidrodžio: plaukų džiovintuvas, žnyplės', { sk: 2 }), E('A', 'M-R3', 'lizdas', 'M3', 3.12, 0.78, 'A10', 'Prie pagalvės: telefonas (USB-C)', { sk: 2 }), E('A', 'M-R4', 'lizdas', 'M1', 2.4, 0.3, 'A10', 'Kitai lovos pusei ir siurbliui', { sk: 2 }),
     E('A', 'M-L2', 'led', 'M3', 0.96, 1.74, 'A1', 'Grožio veidrodžio kontūras, 4000 K', { il: 0.56 }), E('A', 'M-L3', 'sviestuvas', 'M3', 3.03, 1.4, 'A1', 'Skaitymo bra prie galvūgalio'), E('A', 'M-L5', 'led', 'M2', 0.62, 0.7, 'A1', 'LED po stalviršiu, naktinė šviesa', { il: 0.9 }),
@@ -52,7 +53,7 @@
     E('B', 'M-L2', 'led', 'M3', 2.96, 1.74, 'A1', 'Grožio veidrodžio kontūras, 4000 K', { il: 0.6 }), E('B', 'M-L3', 'sviestuvas', 'M3', 1.93, 1.4, 'A1', 'Skaitymo bra prie galvūgalio'), E('B', 'M-L6', 'led', 'M3', 4.02, 2.0, 'A1', 'Viso ūgio veidrodžio kontūras, išvadas už veidrodžio', { il: 0.7 }),
     /* 3 */
     E('C', 'M-J2', 'jungiklis', 'M2', 0.38, 0.74, 'A1', 'Prie pagalvės kairėje, perjungiklis su M-J1', { sk: 1 }), E('C', 'M-J3', 'jungiklis', 'M2', 2.08, 0.74, 'A1', 'Prie pagalvės dešinėje', { sk: 1 }), E('C', 'M-R1', 'lizdas', 'M2', 0.2, 0.74, 'A10', 'Kairė pusė: telefonas (USB-C)', { sk: 2 }), E('C', 'M-R3', 'lizdas', 'M2', 2.26, 0.74, 'A10', 'Dešinė pusė: telefonas (USB-C)', { sk: 2 }),
-    E('C', 'M-R2', 'lizdas', 'M3', 3.7, 0.95, 'A10', 'Prie veidrodžio: plaukų džiovintuvas, žnyplės', { sk: 2 }), E('C', 'M-R4', 'lizdas', 'M1', 3.4, 0.3, 'A10', 'Siurblys', { sk: 1 }),
+    E('C', 'M-R2', 'lizdas', 'M3', 3.7, 0.95, 'A10', 'Prie veidrodžio: plaukų džiovintuvas, žnyplės', { sk: 2 }), E('C', 'M-R4', 'lizdas', 'M1', 3.4, 0.3, 'A10', 'Siurblys ir vienas laisvas', { sk: 2 }),
     E('C', 'M-L2', 'led', 'M3', 3.31, 1.74, 'A1', 'Grožio veidrodžio kontūras, 4000 K', { il: 0.6 }), E('C', 'M-L3', 'sviestuvas', 'M2', 0.23, 1.4, 'A1', 'Bra kairėje lovos pusėje'), E('C', 'M-L4', 'sviestuvas', 'M2', 2.23, 1.4, 'A1', 'Bra dešinėje lovos pusėje'), E('C', 'M-L6', 'led', 'M1', 2.795, 2.0, 'A1', 'Viso ūgio veidrodžio kontūras, išvadas už veidrodžio', { il: 0.65 }),
     { id: 'M-L1', k, tipas: 'sviestuvas', x: 9.72, y: 3.0, gr: 'A1', pav: 'Lubų šviestuvas Ø 50 cm, 24 W, reguliuojamas' },
     E('', 'M-L7', 'led', 'M4', 1.23, 2.38, 'A1', 'Spintos vidaus LED, išvadas viršuje', { il: 2.3 }),

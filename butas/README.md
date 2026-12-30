@@ -27,6 +27,8 @@ Atidaryk aplanką per bet kokį vietinį serverį, pvz. `python3 -m http.server`
 
 **Naujas variantas.** Įrašyk raidę į `B.variantai`, baldams, elektrai ir praėjimams nurodyk `v` (pvz. `'AC'`; be `v` galioja visiems), aprašyk `B.sprendimaiV` ir `B.zvilgsniaiV`, nupiešk geometriją ir iškepk.
 
+Salono `D` (mygtukas 3+) yra tas pats `C` variantas su ištrauktu stalu: bendri baldai žymimi `v: 'CD'`.
+
 **Naujas kambarys.** Visi kambario duomenys viename faile, kaip `js/kambariai-salonas.js` (sienos, angos, baldai, elektra, takai, tekstai, žvilgsniai), baldai atskirame `js/baldai-*.js` faile, bendri baldai `js/baldai-bendri.js`. Įtrauk kambarį į `KAMB` sąrašus (`vaizdas.js`, `sasaja.js`) ir iškepk šviesą. Rakte `svetaine` yra salonas, `uosviene` yra miegamasis 1, `miegamasis` yra miegamasis 2.
 
 ## Šviesos kepimas
