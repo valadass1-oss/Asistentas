@@ -187,7 +187,7 @@
 
     /* ——— ELEKTROS PRIETAISAI iš duomenų ——— */
     for (const e of B.elektra) { if (!e.siena || !['lizdas', 'jungiklis', 'rysys', 'skydelis', 'isvadas', 'jutiklis'].includes(e.tipas) || !B.kambariai[e.k].paruosta) continue; const fr = W[e.siena], n = e.sk || 1, w = 0.071 * n + 0.012; st.kam(e.k, e.id);
-      const d0 = ['V1', 'V5'].includes(e.siena) && e.h > 0.9 && e.h < 1.63 ? 0.008 : e.siena === 'N3' || e.siena === 'N4' ? 0.008 : e.id === 'S-R5' && 'CD'.includes(B.var.svetaine) ? 0.018 : 0;
+      const d0 = ['V1', 'V5'].includes(e.siena) && e.h > 0.9 && e.h < 1.63 ? 0.008 : e.siena === 'N3' || e.siena === 'N4' ? 0.008 : 0;
       if (['U-R4', 'U-R3', 'U-N1', 'S-R3', 'S-R2', 'S-N1'].includes(e.id) || (e.id === 'S-R6' && B.var.svetaine !== 'A')) continue;
       if (e.tipas === 'skydelis') { D(fr, [e.s - 0.17, e.h - 0.2, 0], [e.s + 0.17, e.h + 0.2, 0.012], 'durys', { r: 0.004, be: 'g' }); D(fr, [e.s + 0.14, e.h - 0.02, 0.012], [e.s + 0.15, e.h + 0.02, 0.018], 'misinga', { vl: true, r: 0.002 }); continue; }
       if (e.id === 'K-T1') { D(fr, [e.s - 0.075, e.h - 0.1, 0], [e.s + 0.075, e.h + 0.1, 0.018], 'balta', { vl: true, r: 0.006, be: 'g' }); D(fr, [e.s - 0.062, e.h - 0.03, 0.018], [e.s + 0.062, e.h + 0.085, 0.0195], 'juodasStiklas', { vl: true, astri: 1 }); continue; }
