@@ -96,9 +96,9 @@
     { id: 'v-stalciai', v: 'BC', k: 'virtuve', pav: 'Stalčių blokas su stalviršiu', pirkti: 'Korpusas 60 × 56 × 76 cm, 3 pilno ištraukimo stalčiai, šalia 10 cm niša skardoms', matmuo: '70 × 60 × 90 cm (60 stalčiai + 10 niša)',
       t: [{ siena: 'V1', s0: 1.5, s1: 2.2, h0: 0, h1: 0.9, d0: 0, d1: 0.6 }],
       info: 'Pagrindinis darbo paviršius prie lango. Trys gilūs stalčiai: įrankiai, puodai, sandėliukas. Stalčiai baigiasi 15 cm iki lango sienos, kad išsitrauktų pro radiatorių. Ten lieka atvira niša skardoms ir šildymo stovas.' },
-    { id: 'v-virykle', k: 'virtuve', pav: 'Dujinė viryklė', pirkti: 'Laisvai pastatoma 60 × 60 × 85–90 cm (tinka ir dabartinė)',
+    { id: 'v-virykle', k: 'virtuve', pav: 'Viryklė: dujinis viršus, elektrinė orkaitė', pirkti: 'Laisvai pastatoma 60 × 60 × 85–90 cm, dujinė kaitlentė su liepsnos apsauga, elektrinė orkaitė',
       t: [{ siena: 'V1', s0: 0.9, s1: 1.5, h0: 0, h1: 0.9, d0: 0, d1: 0.6 }],
-      info: 'Lieka savo vietoje prie to paties dujų čiaupo. Į langą pasislenka apie 10 cm lanksčios žarnos ribose, kad šalia tilptų patogi kampinė kriauklė.' },
+      info: 'Lieka savo vietoje prie to paties dujų čiaupo. Į langą pasislenka apie 10 cm lanksčios žarnos ribose, kad šalia tilptų patogi kampinė kriauklė. Orkaitė jungiama į atskirą liniją A11, lizdas už gretimos spintelės cokolio.' },
     { id: 'v-kampas', k: 'virtuve', pav: 'Kampinė kriauklė', pirkti: 'Kampinė spintelė 90 × 90 cm, apvali plautuvė Ø 44 cm, maišytuvas su ištraukiama galva',
       t: [{ poly: [[0, 1.35], [0.6, 1.35], [0.9, 1.65], [0.9, 2.25], [0, 2.25]], h0: 0, h1: 0.9 }], matmuo: '90 × 90 × 90 cm, frontas 42 cm įstrižai',
       info: 'Dabar priešais kriauklę stovi šaldytuvas ir lieka tik apie 40 cm. Įstrižas frontas leidžia stovėti laisvame kambario viduryje, o vanduo lieka tame pačiame kampe. Po kriaukle šiukšliadėžė ir filtras.' },
@@ -232,10 +232,10 @@
   /* ELEKTRA. h – prietaiso CENTRO aukštis nuo švarių grindų. s – atstumas nuo kairiojo sienos kampo.
      Lubų taškai nurodomi plane {x,y}. sk – modulių skaičius rėmelyje. gr – automato grupė. */
   B.grupes = {
-    A1: 'Apšvietimas', A2: 'Virtuvės stalviršio lizdai', A3: 'Šaldytuvas', A4: 'Gartraukis, mikrobangos, viryklės uždegimas',
-    A5: 'Rezervas indaplovei', A6: 'Koridoriaus ir kambario lizdai', A7: 'Silpnos srovės', A8: 'Vonia'
+    A1: 'Apšvietimas', A2: 'Virtuvės stalviršio lizdai', A3: 'Šaldytuvas', A4: 'Gartraukis ir mikrobangų krosnelė',
+    A5: 'Indaplovė arba rezervas jai', A6: 'Koridoriaus ir kambario lizdai', A7: 'Silpnos srovės', A8: 'Vonia', A11: 'Elektrinė orkaitė (atskira linija)'
   };
-  B.grupiuInfo = { A1: '3 × 1,5 mm² · 10 A', A2: '3 × 2,5 mm² · 16 A', A3: '3 × 2,5 mm² · 16 A', A4: '3 × 2,5 mm² · 16 A', A5: '3 × 2,5 mm² · 16 A', A6: '3 × 2,5 mm² · 16 A', A8: '3 × 2,5 mm² · 16 A, 30 mA', A7: 'Cat 6, telefonspynės ir signaliniai laidai' };
+  B.grupiuInfo = { A1: '3 × 1,5 mm² · 10 A', A2: '3 × 2,5 mm² · 16 A', A3: '3 × 2,5 mm² · 16 A', A4: '3 × 2,5 mm² · 16 A', A5: '3 × 2,5 mm² · 16 A', A6: '3 × 2,5 mm² · 16 A', A8: '3 × 2,5 mm² · 16 A, 30 mA', A7: 'Cat 6, telefonspynės ir signaliniai laidai', A11: '3 × 2,5 mm² · 16 A, orkaitei iki 3,5 kW' };
   B.elektra = [
     /* Virtuvė */
     { id: 'V-R1', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.95, h: 1.12, sk: 3, gr: 'A2', pav: 'Virdulys, kavos aparatas, kombainas' },
@@ -243,7 +243,7 @@
     { id: 'V-R3', k: 'virtuve', tipas: 'lizdas', siena: 'V5', s: 0.56, h: 2.1, sk: 1, gr: 'A3', pav: 'Šaldytuvas (lizdas spintelėje virš jo)' },
     { id: 'V-R4', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.74, h: 2.2, sk: 1, gr: 'A4', pav: 'Gartraukis (viršutinėje spintelėje)' },
     { id: 'V-R5', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 2.1, h: 1.64, sk: 1, gr: 'A4', pav: 'Mikrobangų krosnelė (nišoje)' },
-    { id: 'V-R6', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.78, h: 0.12, sk: 1, gr: 'A4', pav: 'Viryklės uždegimas (už cokolio)' },
+    { id: 'V-R6', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.78, h: 0.12, sk: 1, gr: 'A11', pav: 'Elektrinė orkaitė ir kaitlentės uždegimas (už cokolio)' },
     { id: 'V-R7', v: 'BC', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.95, h: 0.12, sk: 1, gr: 'A5', pav: 'Rezervas 45 cm indaplovei (už cokolio)' },
     { id: 'V-J1', k: 'virtuve', tipas: 'jungiklis', siena: 'V3', s: 2.25, h: 1.05, sk: 3, gr: 'A1', pav: 'Lubos · stalviršis · stalas ir naktinė' },
     { id: 'V-L1', k: 'virtuve', tipas: 'sviestuvas', x: 1.0, y: 0.45, gr: 'A1', pav: 'Lubų taškas virš darbo zonos, 7 W, 2700 K' },
