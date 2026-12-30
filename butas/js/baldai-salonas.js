@@ -89,5 +89,20 @@
       st.kam(k, 's-biblioteka'); M.vitrina(S3, 0.86, 1.5, 0.3, { soniniai: 'k' }); knygynas(S3, 1.5, 2.5, 0.3);
       st.kam(k, 'S-L2', { virs: true }); M.pakabinamas(6.1, 0.65, 1.5, 'd1'); st.kam(k, 'S-L3', { virs: true }); M.pakabinamas(6.1, 1.35, 1.5, 'd1');
     }
+    if (v === 'E') {
+      st.kam(k, 'arka'); arka(S1, 1.4, 3.9, 2.28);
+      st.kam(k, 'kilimas'); M.kilimas(5.95, 2.3, 7.6, 4.6);
+      st.kam(k, 's-suolas'); M.suolas(new B.Remas([5.28, 1.2], [0, -1], [1, 0]), 0, 0.9, 0.48, 'aksomasM', { sed: 1 });
+      st.kam(k, 's-stalas'); { const p = pl('s-stalas'), x = 6.05, y = 0.75; st.isspaudimas(PL, B.apv(p[0], p[1], p[2], p[3], 0.16, 12), 'sd', 0.722, 0.75, 'riesutas'); st.isspaudimas(PL, B.apv(p[0] + 0.014, p[1] + 0.014, p[2] - 0.014, p[3] - 0.014, 0.146, 12), 'sd', 0.712, 0.722, 'misinga', { be: 'd' }); st.sukinys(PL, [x, 0, y], [[0, 0], [0.2, 0], [0.2, 0.01], [0.09, 0.03], [0.055, 0.12], [0.05, 0.45], [0.08, 0.66], [0.17, 0.712]], 'juoda', { n: 34 }); indas(PL, 5.98, 0.75, 0.94, 0.07, 0.16, 'd3'); sakeles(PL, 5.98, 0.89, 0.94, 6, 0.22, 'lapas'); st.sukinys(PL, [6.2, 0.75, 0.56], [[0, 0], [0.07, 0], [0.12, 0.014], [0.12, 0.017], [0.07, 0.006], [0, 0.005]], 'keramika', { n: 26 }); puodelis(PL, 5.9, 0.75, 0.56, 'd1'); }
+      for (const i of [1, 2]) { const p = pl('s-kede' + i); st.kam(k, 's-kede' + i); M.kede(6.44, (p[1] + p[3]) / 2, 90, 'linasZ'); }
+      st.kam(k, 's-sofa'); { const [F, E] = kampine(1.6, 4.3, 7.2, 0, 'aksomasZ'); M.pagalve(F, 0.32, 0.45, 0.36, 0.46, 0.42, 0.15, 'linasM', -0.3, { suk: 0.12 }); M.pagalve(F, 0.72, 0.45, 0.42, 0.4, 0.34, 0.14, 'linas', -0.42, { suk: -0.12 }); M.pagalve(F, 2.28, 0.45, 0.42, 0.44, 0.38, 0.15, 'linas', -0.35, { suk: -0.5 }); M.pagalve(E, 0.56, 0.45, 0.37, 0.44, 0.4, 0.14, 'linasM', -0.3, { suk: -0.12 }); st.minkstas(F, [1.0, 0.3, 0.5], [1.4, 0.472, 0.96], 'linas', { r: 0.02, puta: 0.004, n: 14, be: 'a' }); }
+      st.kam(k, 'paveikslai'); M.paveikslas(S1, 1.94, 1.2, 2.36, 1.8, 2); M.paveikslas(S1, 2.44, 1.2, 2.86, 1.8, 0, 'misinga'); M.paveikslas(S1, 2.94, 1.2, 3.36, 1.8, 1);
+      st.kam(k, 'S-L7'); M.bra(S1, 4.22, 1.55);
+      st.kam(k, 's-staliukas'); { const x = 6.8, y = 3.6; M.staliukas(x, y, 0.3, 0.42, 'riesutas'); D(PL, [x - 0.16, 0.42, y - 0.02], [x + 0.06, 0.446, y + 0.14], 'd3', { vl: true, r: 0.003 }); indas(PL, x + 0.1, 0.42, y - 0.12, 0.05, 0.14, 'keramika'); sakeles(PL, x + 0.1, 0.54, y - 0.12, 4, 0.22, 'd2'); }
+      st.kam(k, 's-sekcija'); M.spinta(S4, 0, 0.5, 0.38, { n: 1, vyr: 'k', stalciai: 0, vid: 'ukis', soniniai: 'r' }); M.tvZona(S4, 0.5, 2.06, { d: 0.38, rr: 1 }); D(S4, [0.93, 0.622, 0.13], [1.63, 0.68, 0.21], 'juoda', { vl: true, r: 0.012 });
+      st.kam(k, 's-tv'); M.tv(S4, 1.28, 1.175, 1.45, 0.83);
+      st.kam(k, 's-biblioteka'); M.vitrina(S3, 0.86, 1.5, 0.3, { soniniai: 'k' }); knygynas(S3, 1.5, 2.5, 0.3);
+      st.kam(k, 'S-L2', { virs: true }); M.pakabinamas(6.05, 0.75, 1.5, 'd1');
+    }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
