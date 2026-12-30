@@ -13,7 +13,7 @@
     /* keturi stalčiai, virš jų knygų lentynos ir antresolė */
     const knygynas = (S, e, f, d) => { const c = (e + f) / 2, dd = d - 0.019; dangtis(S, e, f, 0, d); apd(S, e, f, 0, 0.08, 0, dd - 0.04, 'juoda', 'd'); korpusas(S, e, f, 0.08, 0.62, 0, dd - 0.02, []); for (let i = 0; i < 2; i++) for (const [a, b] of [[e, c], [c, f]]) stalcius(S, a, b, 0.08 + i * 0.27, 0.35 + i * 0.27, dd, dd - 0.05, 'zalia', { pav: 'Stalčius', ril: 0.09 }); D(S, [e, 0.62, 0], [f, 0.645, d], 'riesutas', { be: 'gkr', gr: 'h' }); M.lentynos(S, e, f, 0.645, 2.05, d - 0.01, [0.648, 1.0, 1.33, 1.66]); korpusas(S, e, f, 2.05, H - 0.002, 0, dd, []); for (const [t, a, b] of [['k', e, c], ['r', c, f]]) frontas(S, t, a, b, 2.05, H - 0.004, dd, 'zalia', { rank: 'z', ril: 0.05, pav: 'Antresolės durelės' }); apd(S, f - 0.002, f, 0, H, 0, d, 'zalia', 'r'); };
     /* kampinė sofa: kampas prie S1, y0 – nugara, y1 – ilgosios dalies galas, x1 – trumposios galas; r1 – ilgosios porankis */
-    const kampine = (y0, y1, x1, r1, mat) => { const G = 0.95, L = y1 - y0, F = new B.Remas([5.28, y1], [0, -1], [1, 0]), E = new B.Remas([5.28 + G, y0], [1, 0], [0, 1]), w = x1 - 5.28 - G, v0 = (L - G - r1) / 2; M.sofa(F, L, G, mat, { n: 3, h: 0.82, r1, r2: 0, ribos: [r1, r1 + v0, r1 + 2 * v0, L] }); M.sofa(E, w, G, mat, { n: 1, h: 0.82, r1: 0, r2: 0.14, nug: -G, ribos: [0, w - 0.14] });
+    const kampine = (y0, y1, x1, r1, mat, sed = 2 /* sėdynės ilgojoje dalyje be kampo */) => { const G = 0.95, L = y1 - y0, F = new B.Remas([5.28, y1], [0, -1], [1, 0]), E = new B.Remas([5.28 + G, y0], [1, 0], [0, 1]), w = x1 - 5.28 - G, v0 = (L - G - r1) / sed; M.sofa(F, L, G, mat, { n: sed + 1, h: 0.82, r1, r2: 0, ribos: [...Array.from({ length: sed + 1 }, (_, i) => r1 + i * v0), L] }); M.sofa(E, w, G, mat, { n: 1, h: 0.82, r1: 0, r2: 0.14, nug: -G, ribos: [0, w - 0.14] });
       /* kampo atlošas iš antros pusės */ st.minkstas(E, [-G + 0.27, 0.41, 0.05], [-0.003, 0.82, 0.27], mat, { r: 0.085, puta: 0.03, n: 12 }); return [F, E]; };
 
     /* ——— langas, palangė, augalai, užuolaidos ——— */
@@ -103,6 +103,20 @@
       st.kam(k, 's-tv'); M.tv(S4, 1.28, 1.175, 1.45, 0.83);
       st.kam(k, 's-biblioteka'); M.vitrina(S3, 0.86, 1.5, 0.3, { soniniai: 'k' }); knygynas(S3, 1.5, 2.5, 0.3);
       st.kam(k, 'S-L2', { virs: true }); M.pakabinamas(6.05, 0.75, 1.5, 'd1');
+    }
+    if (v === 'F') {
+      st.kam(k, 'arka'); arka(S1, 1.74, 4.2, 2.26);
+      st.kam(k, 'kilimas'); M.kilimas(5.95, 0.95, 7.62, 4.0);
+      st.kam(k, 's-sofa'); { const [F, E] = kampine(0.3, 3.9, 7.2, 0.14, 'aksomasZ', 4); M.pagalve(F, 0.4, 0.45, 0.36, 0.46, 0.4, 0.15, 'linasM', -0.3, { suk: 0.12 }); M.pagalve(F, 2.02, 0.45, 0.36, 0.46, 0.4, 0.15, 'linasM', -0.3, { suk: 0.1 }); M.pagalve(F, 2.4, 0.45, 0.42, 0.4, 0.34, 0.14, 'linasZ', -0.42, { suk: -0.12 }); M.pagalve(F, 3.16, 0.45, 0.42, 0.44, 0.36, 0.15, 'linas', -0.35, { suk: -0.5 }); M.pagalve(E, 0.56, 0.45, 0.37, 0.44, 0.34, 0.14, 'linasM', -0.3, { suk: -0.12 }); }
+      st.kam(k, 's-staliukas'); { const x = 6.72, y = 1.85; M.staliukas(x, y, 0.3, 0.42, 'riesutas'); D(PL, [x - 0.16, 0.42, y - 0.02], [x + 0.06, 0.446, y + 0.14], 'd3', { vl: true, r: 0.003 }); indas(PL, x + 0.1, 0.42, y - 0.12, 0.05, 0.14, 'keramika'); sakeles(PL, x + 0.1, 0.54, y - 0.12, 4, 0.22, 'd2'); }
+      st.kam(k, 's-stalas'); { const p = pl('s-stalas'), x = 6.5, y = 3.25; st.isspaudimas(PL, B.apv(p[0], p[1], p[2], p[3], 0.14, 12), 'sd', 0.722, 0.75, 'riesutas'); st.isspaudimas(PL, B.apv(p[0] + 0.014, p[1] + 0.014, p[2] - 0.014, p[3] - 0.014, 0.126, 12), 'sd', 0.712, 0.722, 'misinga', { be: 'd' }); st.sukinys(PL, [x, 0, y], [[0, 0], [0.2, 0], [0.2, 0.01], [0.09, 0.03], [0.055, 0.12], [0.05, 0.45], [0.08, 0.66], [0.17, 0.712]], 'juoda', { n: 34 }); indas(PL, 6.46, 0.75, 3.28, 0.075, 0.17, 'd3'); sakeles(PL, 6.46, 0.9, 3.28, 6, 0.22, 'lapas'); for (const [a, b] of [[6.31, 3.0], [6.64, 3.5]]) st.sukinys(PL, [a, 0.75, b], [[0, 0], [0.07, 0], [0.12, 0.014], [0.12, 0.017], [0.07, 0.006], [0, 0.005]], 'keramika', { n: 26 }); puodelis(PL, 6.3, 0.75, 3.52, 'd1'); }
+      for (const i of [1, 2]) { const p = pl('s-kede' + i); st.kam(k, 's-kede' + i); M.kede(6.86, (p[1] + p[3]) / 2, 90, 'linasZ'); }
+      st.kam(k, 'paveikslai'); M.paveikslas(S1, 2.16, 1.24, 2.58, 1.84, 2); M.paveikslas(S1, 2.68, 1.24, 3.1, 1.84, 0, 'misinga'); M.paveikslas(S1, 3.2, 1.24, 3.62, 1.84, 1);
+      st.kam(k, 'S-L7'); M.bra(S1, 3.95, 1.55);
+      st.kam(k, 's-sekcija'); M.tvZona(S4, 0, 2.06, { d: 0.38, n: 3, rr: 1 }); D(S4, [0.63, 0.622, 0.13], [1.43, 0.68, 0.21], 'juoda', { vl: true, r: 0.012 }); st.modelis('decor.vase-tall', S4.t([1.96, 0.622, 0.2]), 0, 0.55);
+      st.kam(k, 's-tv'); M.tv(S4, 1.03, 1.205, 1.67, 0.95);
+      st.kam(k, 's-biblioteka'); M.vitrina(S3, 0.86, 1.56, 0.38, { soniniai: 'k' }); suoArka(S3, 1.56, 2.56, 0.38); M.spinta(S3, 2.56, 3.22, 0.38, { f: 'zalia', n: 2, stalciai: 0, vid: 'ukis', soniniai: 'r' });
+      st.kam(k, 'S-L2', { virs: true }); M.pakabinamas(6.48, 3.25, 1.5, 'd1');
     }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
