@@ -84,6 +84,7 @@
 
   B.inzinerija.push(
     { id: 'n-stovai', k: 'vonia', pav: 'Vandens ir nuotekų stovai, skaitikliai', siena: 'N1', s: 0.13, h: 1.3, ico: 'W', tikslu: false, t: 'Lieka savo kampe už durelių per visą aukštį, skaitikliai pasiekiami.' },
+    { id: 'n-skalbykle', v: 'B', k: 'vonia', pav: 'Skylė į koridoriaus spintą: skalbyklės vanduo ir nuotekos', siena: 'N4', s: 0.34, h: 0.08, ico: 'W', tikslu: false, t: 'Nauja skylė šoninėje nišos sienelėje. Prieš gręžiant patikrink, ar sienelėje nėra laidų ir vamzdžių.' },
     { id: 'n-vent', k: 'vonia', pav: 'Ventiliacijos anga', siena: 'N2', s: 0.75, h: 2.2, ico: 'V', tikslu: false, t: 'Esamo ventiliatoriaus vieta. Naujas tylus ventiliatorius su drėgmės jutikliu toje pačioje angoje.' },
     { id: 'n-gyvatukas', k: 'vonia', pav: 'Gyvatuko pajungimas', siena: 'N4', s: 0.75, h: 1.2, ico: 'G', tikslu: false, t: 'Esama šildymo vieta. Atstumą tarp išvadų išmatuok prieš perkant.' },
     { id: 'n-vanduo', k: 'vonia', pav: 'Dušo maišytuvas ir nuotekos', siena: 'N1', s: 1.42, h: 1.1, ico: 'W', tikslu: false, t: 'Ta pati siena, kur dabar vonios maišytuvas ir sifonas.' }
@@ -132,10 +133,17 @@
       t: [{ siena: 'V2', s0: 0.75, s1: 1.85, h0: 0.15, h1: 0.7, d0: 0.03, d1: 0.12 }], info: 'Vieta tikėtina, nuotraukose jį dengia užuolaida ir stalas. Išmatuok prieš užsakant suolą.' },
 
     /* ——— KORIDORIUS ——— */
-    { id: 'k-nisa', k: 'koridorius', pav: 'Įmontuota paltų spinta', pirkti: 'Esama niša 101 × 50 cm: naujos durys, 2 lygiai iki lubų',
+    { id: 'k-nisa', v: 'AB', k: 'koridorius', pav: 'Įmontuota paltų spinta', pirkti: 'Esama niša 101 × 50 cm: naujos durys, 2 lygiai iki lubų',
       t: [{ plan: [1.07, 4.47, 1.59, 5.48], h0: 0, h1: 'H' }],
       info: 'Esama niša lieka, bet durys kyla iki lubų. Striukės ant dviejų ištraukiamų skersinių, apačioje batai, viršuje lagaminai. Pakabos iki 42 cm.' },
-    { id: 'k-spinta', v: 'A', k: 'koridorius', pav: 'Siaura spinta su raktų niša', pirkti: 'Korpusas 102 × 40 cm, dvi eilės iki lubų',
+    /* 3 variantas: skalbyklė nišoje prie vonios sienos. Gyliai: 5 cm žarnoms + 42 cm skalbyklė + 3 cm iki durų */
+    { id: 'k-nisa', v: 'C', k: 'koridorius', pav: 'Paltų spinta su vieta skalbyklei', pirkti: 'Esama niša 101 × 50 cm: pertvara, lentyna virš skalbyklės, durys su vėdinimo tarpais', matmuo: '101 × 50 × iki lubų', zy: [1.33, 5.36],
+      t: [{ plan: [1.07, 5.1, 1.59, 5.48], h0: 0, h1: 'H' }, { plan: [1.07, 4.47, 1.59, 5.1], h0: 0.89, h1: 'H' }],
+      info: 'Kairėje 36 cm pločio skyrius ilgiems paltams ir batams. Virš skalbyklės lentyna priemonėms ir skersinis striukėms, pačiame viršuje dėžės. Durys su tarpais apačioje ir viršuje, kad drėgmė išeitų.' },
+    { id: 'k-skalbykle', v: 'C', k: 'koridorius', nisoje: 1, pav: 'Siaura skalbyklė', pirkti: '60 × 40–42 × 85 cm, su apsauga nuo užliejimo; padėklas ir guminės kojelės', matmuo: '60 × 42 × 85 cm', zy: [1.33, 4.7],
+      t: [{ plan: [1.135, 4.48, 1.555, 5.08], h0: 0, h1: 0.87 }],
+      info: 'Stovi prie vonios sienos, už jos 5 cm žarnoms. Vandens čiaupas šoninėje sienelėje 100 cm aukštyje, kad būtų pasiekiamas neatitraukus skalbyklės. Nuotekos pro tą pačią sienelę, skylės centras 8 cm nuo grindų. Gylį išmatuok vietoje: jei niša tik 45 cm, tiks iki 37 cm gylio modelis.' },
+    { id: 'k-spinta', v: 'AC', k: 'koridorius', pav: 'Siaura spinta su raktų niša', pirkti: 'Korpusas 102 × 40 cm, dvi eilės iki lubų',
       t: [{ siena: 'K5', s0: 1.11, s1: 2.13, h0: 0, h1: 'H', d0: 0, d1: 0.4 }],
       info: 'Dabartinė spinta gilesnė ir žemesnė. Ši tik 40 cm gylio, todėl lieka 80 cm praėjimas. Ąžuolo niša raktams ir telefonui, viduje lizdas siurbliui.' },
     { id: 'k-batai', k: 'koridorius', pav: 'Batų spinta iki lubų', pirkti: 'Korpusas 48 × 20 cm, 4 atlenkiami skyriai, apie 12 porų',
@@ -211,6 +219,7 @@
     { id: 'k-virsut', v: 'B', k: 'koridorius', pav: 'Viršutinės spintelės ir juostelių siena', pirkti: 'Spintelės 102 × 20 cm iki lubų, ąžuolo juostelių plokštė su 4 kabliukais', virs: true, t: [{ siena: 'K5', s0: 1.11, s1: 2.13, h0: 2.05, h1: 'H', d0: 0, d1: 0.2 }], info: 'Kepurės ir šalikai viršuje, po jomis šviesos linija ir kabliukai svečių striukėms.' },
     { id: 'n-vonia', v: 'B', k: 'vonia', pav: 'Vonia 150 × 70 su stiklu', pirkti: 'Vonia 150 × 70 cm, sienelė 80 × 140 cm', matmuo: '150 × 70 × 58 cm', t: [{ plan: [0, 2.5, 1.52, 3.2], h0: 0, h1: 0.58 }], info: 'Lieka dabartinėje vietoje, prie to paties maišytuvo ir sifono. Stiklo sienelė leidžia praustis po dušu.' },
     { id: 'n-prausiklis', v: 'B', k: 'vonia', pav: 'Mažas praustuvas', pirkti: 'Pakabinamas 45 × 28 cm', t: [{ siena: 'N3', s0: 0.72, s1: 1.17, h0: 0.72, h1: 0.86, d0: 0, d1: 0.28 }], info: 'Rankoms ir dantims. Atsiranda vietoj skalbyklės.' },
+    { id: 'n-vamzdziai', v: 'B', k: 'vonia', pav: 'Vamzdžių dėžutė po gyvatuku', pirkti: '106 × 5 × 14 cm, nuimamas dangtelis plytelių spalvos', plokscias: 1, t: [{ siena: 'N4', s0: 0.28, s1: 1.34, h0: 0, h1: 0.14, d0: 0, d1: 0.05 }], info: 'Skalbyklės, stovinčios koridoriaus spintoje, vanduo ir nuotekos iki stovų, apie 1,1 m. Telpa 40 mm nuotekų vamzdis ir virš jo vandens vamzdelis, storiau nedaryk, nes susiaurės įėjimas. Nuotekoms reikia apie 3 cm nuolydžio vienam metrui. Jei skalbyklės koridoriuje nebus, dėžutė nereikalinga.' },
     { id: 'n-spintele2', v: 'B', k: 'vonia', pav: 'Veidrodinė spintelė', pirkti: '45 × 80 × 13 cm', virs: true, t: [{ siena: 'N3', s0: 0.72, s1: 1.17, h0: 1.2, h1: 2.0, d0: 0, d1: 0.13 }], info: 'Kosmetika ir vaistai už veidrodžio.' },
     lovos('A', 2.12, 'Lova nebestovi kambario viduryje: ji kampe prie spintos sienos, toliau nuo lango ir radiatoriaus. Gulint matyti langas ir televizorius. Po čiužiniu apie 0,35 m³ patalynei.'),
     lovos('B', 0.32, 'Lova stovi palei dešinę sieną. Dieną su pagalvėmis prie sienos ji tampa sofa priešais televizorių. Galvūgalis toliau nuo lango.'),
@@ -233,9 +242,9 @@
      Lubų taškai nurodomi plane {x,y}. sk – modulių skaičius rėmelyje. gr – automato grupė. */
   B.grupes = {
     A1: 'Apšvietimas', A2: 'Virtuvės stalviršio lizdai', A3: 'Šaldytuvas', A4: 'Gartraukis ir mikrobangų krosnelė',
-    A5: 'Indaplovė arba rezervas jai', A6: 'Koridoriaus ir kambario lizdai', A7: 'Silpnos srovės', A8: 'Vonia', A11: 'Elektrinė orkaitė (atskira linija)'
+    A5: 'Indaplovė arba rezervas jai', A6: 'Koridoriaus ir kambario lizdai', A7: 'Silpnos srovės', A8: 'Vonia', A11: 'Elektrinė orkaitė (atskira linija)', A12: 'Skalbyklė koridoriaus spintoje (atskira linija)'
   };
-  B.grupiuInfo = { A1: '3 × 1,5 mm² · 10 A', A2: '3 × 2,5 mm² · 16 A', A3: '3 × 2,5 mm² · 16 A', A4: '3 × 2,5 mm² · 16 A', A5: '3 × 2,5 mm² · 16 A', A6: '3 × 2,5 mm² · 16 A', A8: '3 × 2,5 mm² · 16 A, 30 mA', A7: 'Cat 6, telefonspynės ir signaliniai laidai', A11: '3 × 2,5 mm² · 16 A, orkaitei iki 3,5 kW' };
+  B.grupiuInfo = { A1: '3 × 1,5 mm² · 10 A', A2: '3 × 2,5 mm² · 16 A', A3: '3 × 2,5 mm² · 16 A', A4: '3 × 2,5 mm² · 16 A', A5: '3 × 2,5 mm² · 16 A', A6: '3 × 2,5 mm² · 16 A', A8: '3 × 2,5 mm² · 16 A, 30 mA', A7: 'Cat 6, telefonspynės ir signaliniai laidai', A11: '3 × 2,5 mm² · 16 A, orkaitei iki 3,5 kW', A12: '3 × 2,5 mm² · 16 A, 30 mA' };
   B.elektra = [
     /* Virtuvė */
     { id: 'V-R1', k: 'virtuve', tipas: 'lizdas', siena: 'V1', s: 1.95, h: 1.12, sk: 4, gr: 'A2', pav: 'Virdulys, kavos aparatas, kombainas ir vienas laisvas' },
@@ -265,13 +274,15 @@
     { id: 'K-J4', k: 'koridorius', tipas: 'jungiklis', siena: 'K2', s: 1.22, h: 1.05, sk: 1, gr: 'A1', pav: 'Vonia: dvigubas klavišas, lubos · veidrodis (ventiliatorių valdo drėgmė)' },
     { id: 'K-R1', k: 'koridorius', tipas: 'lizdas', siena: 'K1', s: 1.6, h: 0.3, sk: 2, gr: 'A6', pav: 'Siurblys ir vienas laisvas' },
     { id: 'K-R4', k: 'koridorius', tipas: 'lizdas', siena: 'K4', s: 0.9, h: 0.3, sk: 2, gr: 'A6', pav: 'Laisvas, prie virtuvės: siurblys robotas, girlianda' },
-    { id: 'K-R2', v: 'A', k: 'koridorius', tipas: 'lizdas', siena: 'K5', s: 1.35, h: 1.12, sk: 2, gr: 'A6', pav: 'Raktų niša: telefonas (USB-C), belaidis siurblys' },
+    { id: 'K-R2', v: 'AC', k: 'koridorius', tipas: 'lizdas', siena: 'K5', s: 1.35, h: 1.12, sk: 2, gr: 'A6', pav: 'Raktų niša: telefonas (USB-C), belaidis siurblys' },
     { id: 'K-R3', k: 'koridorius', tipas: 'lizdas', x: 1.33, y: 5.48, h: 2.25, siena0: 'nišoje, šoninė sienelė', sk: 2, gr: 'A6', pav: 'Maršrutizatorius nišos viršuje' },
     { id: 'K-N1', k: 'koridorius', tipas: 'rysys', x: 1.45, y: 5.48, h: 2.25, siena0: 'nišoje, šoninė sienelė', sk: 1, gr: 'A7', pav: 'Interneto įvadas (optika ir 4 × LAN)' },
+    { id: 'K-R5', v: 'C', k: 'koridorius', tipas: 'lizdas', x: 1.09, y: 4.95, h: 1.2, siena0: 'nišoje, galinė sienelė virš skalbyklės, 48 cm nuo vonios sienos', sk: 1, gr: 'A12', pav: 'Skalbyklė, atskira linija ir 30 mA relė' },
+    { id: 'K-D3', v: 'C', k: 'koridorius', tipas: 'jutiklis', x: 1.5, y: 4.52, h: 0.02, siena0: 'nišoje, skalbyklės padėkle', gr: 'A7', pav: 'Vandens nuotėkio jutiklis po skalbykle' },
     { id: 'K-L1', k: 'koridorius', tipas: 'sviestuvas', x: 3.5, y: 5.02, il: 3.0, gr: 'A1', pav: 'Šviesos linija lubose, 3,0 m, 2700 K' },
     { id: 'K-L2', k: 'koridorius', tipas: 'sviestuvas', x: 2.03, y: 3.5, h: 2.1, il: 1.6, gyl: 1, gr: 'A1', pav: 'Ąžuolo vartų linija, 1,6 m' },
     { id: 'K-L3', k: 'koridorius', tipas: 'led', siena: 'K1', s: 1.1, h: 1.7, il: 0.7, gr: 'A1', pav: 'Veidrodžio kontūras, išvadas už veidrodžio' },
-    { id: 'K-L4', v: 'A', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.37, h: 1.4, il: 0.46, gr: 'A1', pav: 'Raktų nišos LED' },
+    { id: 'K-L4', v: 'AC', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.37, h: 1.4, il: 0.46, gr: 'A1', pav: 'Raktų nišos LED' },
     { id: 'K-L5', k: 'koridorius', tipas: 'led', siena: 'K5', s: 1.62, h: 0.07, il: 1.0, gr: 'A1', pav: 'Cokolio naktinė šviesa su judesio jutikliu' },
     { id: 'K-D1', k: 'koridorius', tipas: 'jutiklis', x: 2.05, y: 5.02, gr: 'A6', pav: 'Judesio jutiklis lubose' },
     { id: 'K-D2', k: 'koridorius', tipas: 'jutiklis', x: 3.05, y: 4.66, gr: 'A6', pav: 'Dūmų detektorius' },
@@ -322,12 +333,12 @@
   /* ——— VARIANTAI. Kiekvienas kambarys renkasi savo raidę; įrašai be „v“ tinka visiems variantams ——— */
   B.variantai = {
     virtuve: { A: 'Stalviršis per visą palangę', B: 'Stalas su minkštu suolu', C: 'Palangės baras trims' },
-    koridorius: { A: 'Daugiau spintų', B: 'Platesnis takas' },
+    koridorius: { A: 'Daugiau spintų', B: 'Platesnis takas', C: 'Skalbyklė sieninėje spintoje' },
     uosviene: { A: 'Miegojimo kampas ir svetainė', B: 'Lova kaip sofa', C: 'Lova prie kairės sienos' },
     vonia: { A: 'Dušas ir skalbyklė', B: 'Lieka vonia' }
   };
   B.var = { virtuve: 'A', koridorius: 'A', uosviene: 'A', vonia: 'A' };
-  B.visi = { baldai: B.baldai, elektra: B.elektra };
+  B.visi = { baldai: B.baldai, elektra: B.elektra, inzinerija: B.inzinerija };
   B.tinka = (x) => !x.v || x.v.includes(B.var[x.k]);
   B.parinkti = (o) => { Object.assign(B.var, o); for (const n in B.visi) B[n] = B.visi[n].filter(B.tinka); if (B.zvilgsniaiV) { B.zvilgsniai = {}; for (const k in B.zvilgsniaiV) B.zvilgsniai[k] = B.zvilgsniaiV[k][B.var[k]] || B.zvilgsniaiV[k].A; } };
   /* rinkinys: visi kambariai su ta pačia raide (jei jos nėra, A). Pagal rinkinius kepama šviesa. */

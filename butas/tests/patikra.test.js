@@ -33,3 +33,9 @@ test('salono 7 variantas: sofa kaip 6, televizorius priešais ilgąją jos dalį
   assert.ok(plotas(st) > plotas(stalas6) * 1.5); assert.ok(st[0] <= so[2] && st[1] > so[1] && st[3] < so[3], 'stalas palei sofą'); assert.equal(g('s-staliukas'), undefined);
   const sp = g('s-biblioteka').t; assert.ok(sp.some((t) => t.siena === 'S4' && t.s0 === 0) && sp.some((t) => t.siena === 'S3' && Math.abs(t.s1 - (5.62 - t.d1)) < 0.001), 'kampas uždarytas'); assert.ok(sp.filter((t) => t.siena === 'S3').every((t) => t.s0 >= 4.3), 'durys į miegamąjį laisvos');
 });
+test('koridoriaus 3 variantas: siaura skalbyklė telpa nišoje prie vonios sienos, su vonios 2 variantu ji vienintelė', () => {
+  B.parinkti({ koridorius: 'C', vonia: 'B' }); const s = B.baldai.find((x) => x.id === 'k-skalbykle').t[0], [x0, y0, x1, y1] = s.plan, e = B.elektra;
+  assert.ok(y1 - y0 >= 0.599 && x1 - x0 >= 0.4 && s.h1 >= 0.85 && s.h1 < 0.89); assert.ok(x0 - 1.085 >= 0.0499, 'vieta žarnoms'); assert.ok(1.59 - x1 >= 0.03, 'tarpas iki durų'); assert.ok(y0 >= 4.47 && y0 < 4.5, 'prie vonios sienos'); assert.ok(y1 < 5.0921 + 0.001);
+  assert.equal(e.filter((q) => q.tipas === 'lizdas' && /^Skalbyklė/.test(q.pav)).length, 1); assert.equal(e.find((q) => q.id === 'K-R5').gr, 'A12'); assert.ok(B.inzinerija.some((q) => q.id === 'n-skalbykle')); assert.ok(B.baldai.some((q) => q.id === 'n-vamzdziai'));
+  B.parinkti(B.rinkinys('A')); assert.ok(!B.inzinerija.some((q) => q.id === 'n-skalbykle'));
+});

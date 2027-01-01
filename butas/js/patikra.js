@@ -76,7 +76,7 @@
     const T = turiai();
     /* 1. Baldai telpa į kambarį */
     for (const v of T) {
-      if (v.b.id === 'k-nisa' || v.b.id === 'k-antresole') continue;
+      if (v.b.id === 'k-nisa' || v.b.nisoje || v.b.id === 'k-antresole') continue;
       const gr = B.kambariai[v.b.k].grindys;
       for (const p of v.poly) if (!taskasViduj(p, gr) && ikiPoly(p, gr) > EPS) R.klaidos.push(`${v.b.pav}: išlenda už kambario ribų (${p.map((n) => n.toFixed(2))})`);
       if (v.h1 > B.LUBOS + EPS) R.klaidos.push(`${v.b.pav}: aukščiau lubų`);

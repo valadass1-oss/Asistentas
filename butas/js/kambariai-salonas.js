@@ -11,7 +11,7 @@
   );
   /* rankena prie lango, vyriai dešinėje: matyti nuotraukoje */
   B.durys.push({ id: 'd-balkonas', vyris: [8.01, 0], sk: 0.71, nuo: 180, iki: 90, pradinis: 0, tikPatikrai: true, balkonas: 1 });
-  B.inzinerija.push({ id: 's-stovas', k, pav: 'Radiatorius ir stovas po langu (tikėtina)', siena: 'S2', s: 0.2, h: 0.45, ico: 'Š', tikslu: false, t: 'Nuotraukose viską dengia augalai ir sofa. Patikrink prieš užsakant.' });
+  B.visi.inzinerija.push({ id: 's-stovas', k, pav: 'Radiatorius ir stovas po langu (tikėtina)', siena: 'S2', s: 0.2, h: 0.45, ico: 'Š', tikslu: false, t: 'Nuotraukose viską dengia augalai ir sofa. Patikrink prieš užsakant.' });
 
   const T = (v, id, pav, t, pirkti, info, o) => Object.assign({ id, v, k, pav, pirkti, t, info }, o), W = (siena, s0, s1, h0, h1, d1, d0, o) => Object.assign({ siena, s0, s1, h0, h1, d0: d0 || 0, d1 }, o), P = (x0, y0, x1, y1, h0, h1, o) => Object.assign({ plan: [x0, y0, x1, y1], h0, h1 }, o);
   B.visi.baldai.push(
